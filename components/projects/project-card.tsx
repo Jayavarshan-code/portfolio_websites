@@ -9,18 +9,16 @@ export function ProjectCard({ project }: { project: Project }) {
 
   const cardBody = (
     <>
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium tracking-[0.15em] text-muted-foreground uppercase">
-            {project.category}
-          </p>
-          <h3 className="mt-2 text-xl font-medium text-foreground">{project.title}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{project.tagline}</p>
-        </div>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-xs font-medium tracking-[0.15em] text-muted-foreground uppercase">
+          {project.category}
+        </p>
         <Badge variant="secondary" className="shrink-0">
           {project.statusLabel}
         </Badge>
       </div>
+      <h3 className="mt-2 text-xl font-medium text-balance text-foreground">{project.title}</h3>
+      <p className="mt-1 text-sm text-muted-foreground">{project.tagline}</p>
 
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
         {project.shortDescription}

@@ -4,14 +4,19 @@ import { cn } from "@/lib/utils";
 
 interface ArchitectureDiagramProps {
   flow: string[];
+  /** Highlight every step from this index to the end (legacy shorthand for `highlightRange={[highlightFrom, flow.length - 1]}`). */
   highlightFrom?: number;
+  /** Inclusive [start, end] index range to highlight as the AI portion — use when AI sits in the middle of the flow, not just at the end. */
+  highlightRange?: [number, number];
 }
 
-export function ArchitectureDiagram({ flow, highlightFrom }: ArchitectureDiagramProps) {
+export function ArchitectureDiagram({ flow, highlightFrom, highlightRange }: ArchitectureDiagramProps) {
+  const [rangeStart, rangeEnd] = highlightRange ?? [highlightFrom, flow.length - 1];
+
   return (
     <div className="mx-auto flex max-w-md flex-col items-stretch">
       {flow.map((step, index) => {
-        const highlighted = highlightFrom !== undefined && index >= highlightFrom;
+        const highlighted = rangeStart !== undefined && index >= rangeStart && index <= rangeEnd;
         return (
           <div key={step} className="flex flex-col items-center">
             <div

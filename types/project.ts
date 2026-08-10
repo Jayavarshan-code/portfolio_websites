@@ -32,7 +32,101 @@ export interface CaseStudyArchitecture {
   heading: string;
   intro: string;
   flow: string[];
+  /** Inclusive [start, end] index range within `flow` to highlight as the AI portion. */
+  highlightRange: [number, number];
   note: string;
+}
+
+export interface TechnologyCategory {
+  category: string;
+  items: string[];
+}
+
+/**
+ * A labeled stage in a system-flow diagram, optionally with sub-items shown
+ * inside the stage card. `tone` controls color (deterministic vs AI); stages
+ * are rendered in array order, with a boundary divider inserted automatically
+ * wherever tone changes — so AI can sit anywhere in the pipeline, not just
+ * at the end.
+ */
+export interface ArchitectureStageGroup {
+  label: string;
+  items?: string[];
+  /** De-emphasized secondary line rendered below `items` (e.g. underlying technical actions behind a primary business decision). */
+  secondaryItems?: string[];
+  tone: "deterministic" | "ai";
+}
+
+export interface TechnicalArchitectureSystemFlow {
+  heading: string;
+  intro: string;
+  sources: string[];
+  /** Overrides the default "Data sources" label above the source chips. */
+  sourcesLabel?: string;
+  stages: ArchitectureStageGroup[];
+  /** Overrides the default divider label at the deterministic/AI tone boundary. */
+  boundaryLabel?: string;
+  businessApplication: string[];
+  boundaryNote: string;
+}
+
+/** One layer of a backend architecture diagram. `extensible` items are explicitly not implemented today. */
+export interface BackendLayer {
+  name: string;
+  current: string[];
+  extensible?: string[];
+  note?: string;
+}
+
+export interface TechnicalArchitectureBackend {
+  heading: string;
+  intro: string;
+  layers: BackendLayer[];
+}
+
+export interface TechnicalArchitectureDataModel {
+  heading: string;
+  note: string;
+  chain: string[];
+  dimensions: string[];
+  entities: string[];
+}
+
+export interface TechnicalArchitectureDataToAi {
+  heading: string;
+  steps: string[];
+  /** Inclusive [start, end] index range within `steps` to highlight as the AI portion. Omit when the flow is entirely deterministic. */
+  highlightRange?: [number, number];
+  statement: string;
+}
+
+export interface TechnicalArchitectureTrustBoundary {
+  heading: string;
+  flow: string[];
+  canDo: string[];
+  cannotDo: string[];
+}
+
+export interface TechnicalArchitecture {
+  systemFlow: TechnicalArchitectureSystemFlow;
+  backend: TechnicalArchitectureBackend;
+  dataModel: TechnicalArchitectureDataModel;
+  dataToAi: TechnicalArchitectureDataToAi;
+  trustBoundary: TechnicalArchitectureTrustBoundary;
+}
+
+export interface ReusabilityContent {
+  heading: string;
+  intro: string;
+  flow: string[];
+  configurableAreas: string[];
+  note: string;
+}
+
+export interface ArchitectureStatus {
+  heading: string;
+  current: string[];
+  extensible: string[];
 }
 
 export interface CaseStudyContent {
@@ -44,7 +138,10 @@ export interface CaseStudyContent {
   capabilities: ProjectCapability[];
   aiApproach: CaseStudyTextBlock;
   evidenceModel: CaseStudyEvidenceModel;
-  technologies: string[];
+  technicalArchitecture?: TechnicalArchitecture;
+  reusability?: ReusabilityContent;
+  architectureStatus?: ArchitectureStatus;
+  technologies: TechnologyCategory[];
   outcome: CaseStudyTextBlock;
   reflection: CaseStudyTextBlock;
 }

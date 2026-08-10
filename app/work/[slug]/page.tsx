@@ -9,6 +9,15 @@ import { ArchitectureDiagram } from "@/components/projects/architecture-diagram"
 import { EvidenceModel } from "@/components/projects/evidence-model";
 import { CapabilityTabs } from "@/components/projects/capability-tabs";
 import { FinancePreview } from "@/components/projects/finance-preview";
+import { IntakePreview } from "@/components/projects/intake-preview";
+import { ContractPreview } from "@/components/projects/contract-preview";
+import { FiscalogixPreview } from "@/components/projects/fiscalogix-preview";
+import { ProcurementPreview } from "@/components/projects/procurement-preview";
+import { SystemFlowDiagram } from "@/components/projects/system-flow-diagram";
+import { BackendLayers } from "@/components/projects/backend-layers";
+import { DataModelDiagram } from "@/components/projects/data-model-diagram";
+import { TrustBoundaryList } from "@/components/projects/trust-boundary-list";
+import { ArchitectureStatus } from "@/components/projects/architecture-status";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -45,6 +54,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
     <>
       <CaseStudyHero title={project.title} subtitle={caseStudy.heroSubtitle} tags={project.tags}>
         {slug === "finance-operations-intelligence" && <FinancePreview />}
+        {slug === "intelligent-business-workflow-automation" && <IntakePreview />}
+        {slug === "agentic-contract-lifecycle-management" && <ContractPreview />}
+        {slug === "fiscalogix-ai" && <FiscalogixPreview />}
+        {slug === "counselos-procurement-cloud" && <ProcurementPreview />}
       </CaseStudyHero>
 
       <CaseStudySection eyebrow="The problem" title={caseStudy.problem.heading}>
@@ -80,10 +93,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <CaseStudySection eyebrow="Architecture" title={caseStudy.architecture.heading} muted>
         <p className="max-w-2xl text-muted-foreground">{caseStudy.architecture.intro}</p>
         <div className="mt-10">
-          <ArchitectureDiagram
-            flow={caseStudy.architecture.flow}
-            highlightFrom={caseStudy.architecture.flow.length - 2}
-          />
+          <ArchitectureDiagram flow={caseStudy.architecture.flow} highlightRange={caseStudy.architecture.highlightRange} />
         </div>
         <p className="mx-auto mt-8 max-w-lg text-center text-sm text-muted-foreground">
           {caseStudy.architecture.note}
@@ -93,6 +103,83 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       <CaseStudySection eyebrow="Capabilities" title="What the platform does">
         <CapabilityTabs capabilities={caseStudy.capabilities} />
       </CaseStudySection>
+
+      {caseStudy.technicalArchitecture && (
+        <>
+          <CaseStudySection
+            eyebrow="Technical architecture"
+            title={caseStudy.technicalArchitecture.systemFlow.heading}
+            muted
+          >
+            <p className="max-w-2xl text-muted-foreground">
+              {caseStudy.technicalArchitecture.systemFlow.intro}
+            </p>
+            <div className="mt-10">
+              <SystemFlowDiagram
+                sources={caseStudy.technicalArchitecture.systemFlow.sources}
+                sourcesLabel={caseStudy.technicalArchitecture.systemFlow.sourcesLabel}
+                stages={caseStudy.technicalArchitecture.systemFlow.stages}
+                boundaryLabel={caseStudy.technicalArchitecture.systemFlow.boundaryLabel}
+                businessApplication={caseStudy.technicalArchitecture.systemFlow.businessApplication}
+                boundaryNote={caseStudy.technicalArchitecture.systemFlow.boundaryNote}
+              />
+            </div>
+          </CaseStudySection>
+
+          <CaseStudySection title={caseStudy.technicalArchitecture.backend.heading}>
+            <p className="max-w-2xl text-muted-foreground">{caseStudy.technicalArchitecture.backend.intro}</p>
+            <div className="mt-8">
+              <BackendLayers layers={caseStudy.technicalArchitecture.backend.layers} />
+            </div>
+          </CaseStudySection>
+
+          <CaseStudySection title={caseStudy.technicalArchitecture.dataModel.heading} muted>
+            <p className="max-w-2xl text-sm text-muted-foreground italic">
+              Conceptual data model — {caseStudy.technicalArchitecture.dataModel.note}
+            </p>
+            <div className="mt-10">
+              <DataModelDiagram
+                chain={caseStudy.technicalArchitecture.dataModel.chain}
+                dimensions={caseStudy.technicalArchitecture.dataModel.dimensions}
+                entities={caseStudy.technicalArchitecture.dataModel.entities}
+              />
+            </div>
+          </CaseStudySection>
+
+          <CaseStudySection title={caseStudy.technicalArchitecture.dataToAi.heading}>
+            <div className="mx-auto max-w-md">
+              <ArchitectureDiagram
+                flow={caseStudy.technicalArchitecture.dataToAi.steps}
+                highlightRange={caseStudy.technicalArchitecture.dataToAi.highlightRange}
+              />
+            </div>
+            <p className="mx-auto mt-8 max-w-lg text-balance text-center text-lg font-medium text-foreground">
+              {caseStudy.technicalArchitecture.dataToAi.statement}
+            </p>
+          </CaseStudySection>
+
+          <CaseStudySection title={caseStudy.technicalArchitecture.trustBoundary.heading} muted>
+            <div className="mx-auto max-w-2xl">
+              <EvidenceModel steps={caseStudy.technicalArchitecture.trustBoundary.flow} />
+            </div>
+            <div className="mt-8">
+              <TrustBoundaryList
+                canDo={caseStudy.technicalArchitecture.trustBoundary.canDo}
+                cannotDo={caseStudy.technicalArchitecture.trustBoundary.cannotDo}
+              />
+            </div>
+          </CaseStudySection>
+
+          {caseStudy.architectureStatus && (
+            <CaseStudySection title={caseStudy.architectureStatus.heading}>
+              <ArchitectureStatus
+                current={caseStudy.architectureStatus.current}
+                extensible={caseStudy.architectureStatus.extensible}
+              />
+            </CaseStudySection>
+          )}
+        </>
+      )}
 
       <CaseStudySection title={caseStudy.aiApproach.heading} muted>
         <div className="max-w-2xl space-y-4 leading-relaxed text-muted-foreground">
@@ -110,12 +197,45 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         />
       </CaseStudySection>
 
+      {caseStudy.reusability && (
+        <CaseStudySection eyebrow="Client reusability" title={caseStudy.reusability.heading} muted>
+          <p className="max-w-2xl text-muted-foreground">{caseStudy.reusability.intro}</p>
+          <div className="mt-10">
+            <EvidenceModel steps={caseStudy.reusability.flow} />
+          </div>
+          <div className="mt-8">
+            <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+              Configurable areas
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {caseStudy.reusability.configurableAreas.map((area) => (
+                <Badge key={area} variant="outline">
+                  {area}
+                </Badge>
+              ))}
+            </div>
+          </div>
+          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            {caseStudy.reusability.note}
+          </p>
+        </CaseStudySection>
+      )}
+
       <CaseStudySection title="Technology" muted>
-        <div className="flex flex-wrap gap-2">
-          {caseStudy.technologies.map((tech) => (
-            <Badge key={tech} variant="outline">
-              {tech}
-            </Badge>
+        <div className="space-y-6">
+          {caseStudy.technologies.map((group) => (
+            <div key={group.category}>
+              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+                {group.category}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {group.items.map((tech) => (
+                  <Badge key={tech} variant="outline">
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </CaseStudySection>

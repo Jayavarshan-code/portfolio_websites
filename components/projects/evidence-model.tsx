@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 interface EvidenceModelProps {
   steps: string[];
-  note: string;
+  note?: string;
   intro?: string;
 }
 
@@ -36,9 +36,11 @@ export function EvidenceModel({ steps, note, intro }: EvidenceModelProps) {
         ))}
       </div>
 
-      <div className="mt-8 rounded-lg border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
-        {note}
-      </div>
+      {note && (
+        <div className="mt-8 rounded-lg border border-border bg-secondary/40 p-4 text-sm leading-relaxed text-muted-foreground">
+          {note}
+        </div>
+      )}
     </div>
   );
 }

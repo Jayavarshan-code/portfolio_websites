@@ -6,7 +6,7 @@ export function CapabilityTabs({ capabilities }: { capabilities: ProjectCapabili
     <Tabs defaultValue={capabilities[0]?.title} className="w-full gap-0">
       <TabsList
         variant="line"
-        className="no-scrollbar w-full justify-start overflow-x-auto border-b border-border"
+        className="!h-auto w-full flex-wrap justify-start gap-y-1 border-b border-border pb-1"
       >
         {capabilities.map((capability) => (
           <TabsTrigger key={capability.title} value={capability.title} className="px-3 py-2">
