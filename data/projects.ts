@@ -2720,4 +2720,277 @@ export const projects: Project[] = [
     technologies: [],
     order: 12,
   },
+  {
+    slug: "cvar-supply-chain-finance-optimization",
+    workType: "research",
+    title: "CVaR-Constrained Revenue Optimization in Supply Chain Finance",
+    category: "Research",
+    tagline: "A Stochastic Mixed-Integer Programming Framework with Scenario-Based Risk Decomposition",
+    shortDescription:
+      "An operations-research framework for optimizing shipment-level financial decisions under uncertain revenue, cost, delay penalties and credit loss using stochastic mixed-integer programming and CVaR-based risk adjustment.",
+    longDescription:
+      "The paper formulates shipment-level logistics and financing decisions as a stochastic mixed-integer program, introducing the Enterprise Financial Index (EFI) — a CVaR-adjusted objective that combines expected financial value with an explicit penalty for tail-risk outcomes — and solves the resulting binary optimization with Google OR-Tools' SCIP solver under a capital budget constraint.",
+    tags: ["Working Paper", "Operations Research", "Stochastic Programming", "CVaR"],
+    featured: false,
+    status: "live",
+    statusLabel: "Published — SSRN working paper, June 2026",
+    capabilities: [
+      {
+        title: "Enterprise Financial Index (EFI)",
+        description: "Combines expected financial value with a Conditional Value-at-Risk penalty into a single optimization objective.",
+      },
+      {
+        title: "Stochastic Mixed-Integer Program",
+        description: "Selects at most one action per shipment under a capital budget constraint, maximizing total EFI across the portfolio.",
+      },
+      {
+        title: "Extended Total Landed Cost",
+        description: "Broadens the base financial outcome to duties, tariffs, hidden fees, holding and opportunity costs.",
+      },
+      {
+        title: "Reference Implementation",
+        description: "A Python EFI engine and SMIP optimizer, included in the paper's appendix.",
+      },
+    ],
+    technologies: ["Python", "Google OR-Tools", "SCIP", "Monte Carlo simulation"],
+    caseStudy: {
+      heroSubtitle: "A stochastic optimization framework connecting logistics decisions, financial outcomes and tail-risk exposure.",
+      problem: {
+        heading: "Shipment-level financial decisions are made under real uncertainty.",
+        body: [
+          "Supply-chain finance decisions carry uncertainty from multiple directions at once: delivery delays can trigger penalties, route choices change the underlying cost structure, counterparty default can create credit losses, revenue timing itself is uncertain, import duties and tariff risk affect landed cost, and holding and opportunity costs shape the economics of a decision beyond its headline price.",
+          "The paper addresses the problem of simultaneously selecting a logistics action for every shipment in a portfolio, accounting for both the expected financial value of each choice and its downside, tail-risk exposure — rather than treating each shipment's decision in isolation or optimizing on expected value alone.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "Expected value alone does not capture the shape of the outcome distribution — two decisions can have the same expected value while one carries a far worse worst-case outcome. The paper argues that a financial optimization objective built only on expected value is therefore insufficient for decisions where the downside genuinely matters.",
+          "The framework incorporates Conditional Value-at-Risk (CVaR) to explicitly penalize negative tail outcomes alongside expected value — optimizing for financial value without ignoring the downside. This is not presented as a claim that CVaR is universally superior to expected-value optimization; it's the specific modeling choice this paper makes and evaluates.",
+        ],
+      },
+      solution: {
+        heading: "What the paper establishes",
+        intro:
+          "The paper introduces the Enterprise Financial Index (EFI) — combining expected financial value with a CVaR-based tail-risk penalty — and formulates shipment-level logistics decisions as a stochastic mixed-integer program solved under a capital budget constraint. Four findings from the paper's numerical experiment:",
+        items: [
+          "Risk regime changes can influence which action is selected for a given shipment",
+          "CVaR introduces explicit tail-risk consideration into the decision objective, rather than optimizing on expected value alone",
+          "The model can identify when the capital budget — rather than the underlying financial economics — becomes the binding constraint",
+          "Macroeconomic stress can materially reduce the Enterprise Financial Index",
+        ],
+      },
+      architecture: {
+        heading: "Research architecture: from scenario inputs to a financial decision",
+        intro:
+          "The paper's described optimization pipeline, connecting simulated shipment-level outcomes to a portfolio-level financial decision. This is a research architecture — the paper's modeling and solving pipeline — not a deployed enterprise system.",
+        flow: [
+          "Scenario Inputs",
+          "Financial Outcome Simulation",
+          "Expected Value + CVaR",
+          "EFI Calculation",
+          "Action-Level Coefficients",
+          "Binary Optimization",
+          "Capital Constraint",
+          "SCIP Solver",
+          "Selected Shipment Actions",
+          "Financial Decision",
+        ],
+        highlightRange: [10, 10],
+        note: "Every stage here reflects the paper's described methodology — scenario simulation, EFI computation, and binary optimization under a capital constraint — not a running production pipeline.",
+      },
+      capabilitiesHeading: "Framework components",
+      capabilities: [
+        {
+          title: "Scenario Model",
+          description:
+            "For each shipment s, candidate action a, and scenario ω, the model evaluates revenue, direct cost, delay penalty, credit loss, import duties / tariff risk, holding cost and opportunity cost, producing a scenario-level net financial outcome. The framework evaluates multiple possible scenarios before selecting an action for each shipment.",
+        },
+        {
+          title: "Conditional Value-at-Risk (CVaR)",
+          description:
+            "Expected value asks what outcome to expect on average; CVaR asks what happens in the worst part of the outcome distribution. The paper estimates CVaR as the mean of the worst floor(N × α) scenarios out of N simulated scenarios.",
+        },
+        {
+          title: "Enterprise Financial Index (EFI)",
+          description:
+            "The paper's central metric: EFI = E[V] − λ · |min(0, CVaRα)|, where V = R − C − P − L. λ controls how heavily the objective penalizes tail risk relative to expected value.",
+        },
+        {
+          title: "Stochastic Mixed-Integer Program",
+          description:
+            "The portfolio-level problem maximizes total EFI across selected shipment-action pairs using a binary decision variable x(s,a) ∈ {0,1}. Constraint C1 allows at most one selected action per shipment; Constraint C2 caps total selected operational cost at the available capital budget; Constraint C3 enforces the binary domain of the decision variables.",
+        },
+        {
+          title: "Risk Appetite Regimes",
+          description:
+            "The paper defines three canonical regimes: Conservative (λ = 2.0, α = 0.05), Balanced (λ = 1.0, α = 0.15) and Aggressive (λ = 0.3, α = 0.35). These are presented as the paper's parameterizations of the framework, not universal industry standards.",
+        },
+        {
+          title: "Total Landed Cost",
+          description:
+            "An extended TLC formulation broadens the base financial outcome to account for import duties, tariff risk, hidden fees, demurrage, detention, port surcharges, inventory holding cost and opportunity cost — capturing the fuller economics of an international shipment decision.",
+        },
+        {
+          title: "Budget Constraint Diagnostic",
+          description:
+            "A capital budget is considered tight when utilization exceeds 90% of the available budget. When tight, the optimizer may identify higher-EFI opportunities that cannot be selected because available capital is constrained — a useful treasury / liquidity diagnostic.",
+        },
+      ],
+      aiApproach: {
+        heading: "Where this sits relative to AI — and its connection to Fiscalogix",
+        body: [
+          "This is not an AI or machine-learning system. The decision layer is classical operations research: a stochastic mixed-integer program solved to a defined time limit by a deterministic solver (OR-Tools SCIP), not a trained model making probabilistic predictions.",
+          "The paper describes this optimization layer as one component within a broader Fiscalogix architecture. Upstream, an AR Default Predictor produces loss scenarios that feed the EFI engine; the EFI engine and SMIP optimizer produce a recommended action; downstream, a RoutingAgent consumes that recommendation and a Brain Orchestrator aggregates decisions and resolves conflicts. This case study describes only the mathematical optimization layer — a research-to-system integration described in the paper, not a full walkthrough of the Fiscalogix product.",
+        ],
+      },
+      evidenceModel: {
+        heading: "The paper's illustrative numerical experiment",
+        intro: "A three-shipment, three-action problem evaluated under 200 Monte Carlo scenarios:",
+        steps: ["3 Shipments", "3 Candidate Actions (A / B / C)", "200 Monte Carlo Scenarios", "$150,000 Capital Budget", "Optimized Action Set"],
+        note: "The paper reports two distinct figures that should not be conflated: the abstract states a broader 12–18% figure across the paper's full experimental scope, while the specific three-shipment / three-action balanced-regime comparison detailed in this numerical experiment reports 5.3% additional tail-risk protection against less than 3% reduction in expected EFI. This is the abstract-level reported result distinguished from the detailed numerical experiment result, as the paper itself distinguishes them.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "Research architecture: shipment portfolio to decision output",
+          intro:
+            "The full pipeline described in the paper, from the shipment portfolio through scenario-based financial modeling to the final optimized action set — a research architecture, not a deployed enterprise system.",
+          sources: ["Shipment Portfolio"],
+          sourcesLabel: "Portfolio input",
+          stages: [
+            { label: "Candidate Actions", tone: "deterministic", items: ["Per-shipment action set (e.g. A / B / C)"] },
+            { label: "Scenario Generation", tone: "deterministic", items: ["200 Monte Carlo scenarios"] },
+            {
+              label: "Financial Outcome Model",
+              tone: "deterministic",
+              items: ["Revenue", "Direct Cost", "Delay Penalty", "Credit Loss", "Duties / Tariffs", "Holding / Opportunity Cost"],
+            },
+            { label: "Expected Value + CVaR", tone: "deterministic", items: ["E[V]", "CVaRα — mean of worst floor(N×α) scenarios"] },
+            { label: "Enterprise Financial Index", tone: "deterministic", items: ["EFI = E[V] − λ·|min(0, CVaRα)|"] },
+            { label: "Binary Mixed-Integer Program", tone: "deterministic", items: ["x(s,a) ∈ {0,1}", "Constraints C1 / C2 / C3"] },
+            { label: "OR-Tools SCIP Solver", tone: "deterministic", items: ["Deterministic 5-second solver time limit"] },
+          ],
+          businessApplication: ["Optimal / Feasible Action Set", "Decision Output"],
+          boundaryNote: "This is a research architecture describing the paper's modeling and optimization pipeline — not a live, deployed enterprise system.",
+        },
+        backend: {
+          heading: "Implementation",
+          intro: "The paper's described reference implementation — as documented in the paper's appendix, not as a deployed service.",
+          layers: [
+            { name: "Language & Solver", current: ["Python", "Google OR-Tools", "SCIP"] },
+            { name: "Scenario Generation", current: ["Monte Carlo simulation", "N = 200 scenarios"] },
+            {
+              name: "Optimization Encoding",
+              current: ["1. EFI pre-computation", "2. Binary variable declaration", "3. Constraint encoding", "4. Objective encoding"],
+            },
+            { name: "Solver Configuration", current: ["Deterministic 5-second solver time limit"] },
+          ],
+          implementedLabel: "Described in the paper",
+          extensionLabel: "Not part of the reference implementation",
+        },
+        dataModel: {
+          heading: "Model indices and financial terms",
+          note: "the index sets and financial-outcome terms as defined in the paper, not a database schema.",
+          chain: ["Shipment (s)", "Candidate Action (a)", "Scenario (ω)", "Financial Outcome (V)", "EFI", "Binary Decision x(s,a)", "Selected Action"],
+          dimensions: ["Shipment s", "Action a", "Scenario ω"],
+          entities: [
+            "Revenue (R)",
+            "Direct Cost (C)",
+            "Delay Penalty (P)",
+            "Credit Loss (L)",
+            "Import Duties",
+            "Tariff Risk",
+            "Hidden Fees",
+            "Holding Cost",
+            "Opportunity Cost",
+            "CVaRα",
+            "Capital Budget",
+          ],
+        },
+        dataToAi: {
+          heading: "From scenario outcomes to the Enterprise Financial Index",
+          steps: ["Scenario Outcomes", "Expected Value E[V]", "Worst-Case Tail CVaRα", "Risk-Adjusted Penalty", "Enterprise Financial Index"],
+          statement: "EFI = E[V] − λ · |min(0, CVaRα)|, where V = R − C − P − L",
+        },
+        trustBoundary: {
+          heading: "What the optimization model does and does not do",
+          flow: ["Shipment Portfolio", "Candidate Actions", "Scenario Evaluation", "EFI", "Optimization", "Selected Action"],
+          canDo: [
+            "Select at most one action per shipment (Constraint C1)",
+            "Respect the total capital budget across all selected actions (Constraint C2)",
+            "Maximize total EFI across the shipment portfolio",
+            "Penalize tail-risk outcomes explicitly through CVaR, not just expected value",
+            "Identify when the capital budget — rather than the underlying economics — is the binding constraint",
+          ],
+          cannotDo: [
+            "Select more than one action for the same shipment — actions are mutually exclusive by construction (C1)",
+            "Exceed the available capital budget (C2)",
+            "Capture correlation across shipments — scenarios are modeled independently per shipment",
+            "Switch risk regimes within a single optimization run — λ and α are fixed per run",
+          ],
+        },
+      },
+      architectureStatus: {
+        heading: "What the paper establishes vs. its stated limitations",
+        current: [
+          "A stochastic mixed-integer formulation combining expected financial value and a CVaR-based tail-risk penalty into a single objective (EFI)",
+          "An extended Total Landed Cost formulation covering duties, tariffs, hidden fees, holding and opportunity costs",
+          "Three canonical risk-appetite regimes (Conservative, Balanced, Aggressive) with defined λ and α parameters",
+          "A reference Python implementation of the EFI engine and SMIP optimizer, included in the paper's appendix",
+          "A worked three-shipment, three-action numerical experiment under 200 Monte Carlo scenarios",
+        ],
+        extensible: [
+          "Scenarios are modeled independently across shipments and do not capture cross-shipment correlation",
+          "Full portfolio-level CVaR integration directly into the MIP is identified as a potential extension",
+          "Risk regimes are currently fixed parameterizations rather than dynamically adjustable",
+          "Gaussian-copula scenario generation is proposed as an extension for modeling correlated risk",
+          "Dynamic risk-regime switching is proposed as a future extension",
+        ],
+        currentLabel: "What the paper establishes",
+        extensibleLabel: "Limitations & proposed extensions",
+      },
+      technologies: [
+        {
+          category: "Optimization & Solving",
+          items: ["Python", "Google OR-Tools", "SCIP"],
+        },
+        {
+          category: "Simulation & Formulation",
+          items: ["Monte Carlo simulation (N = 200 scenarios)", "Stochastic programming", "Mixed-integer programming", "Conditional Value-at-Risk (CVaR)"],
+        },
+        {
+          category: "JEL Classification",
+          items: ["C61", "G32", "L23", "C44"],
+        },
+        {
+          category: "Keywords",
+          items: [
+            "Stochastic Programming",
+            "Mixed-Integer Programming",
+            "Conditional Value-at-Risk",
+            "Supply Chain Finance",
+            "Revenue Optimization",
+            "Enterprise Financial Index",
+            "Risk-Averse Optimization",
+            "OR-Tools SCIP",
+          ],
+        },
+      ],
+      outcome: {
+        heading: "A published research contribution, not a deployed product.",
+        body: [
+          "This case study documents an SSRN working paper — “CVaR-Constrained Revenue Optimization in Supply Chain Finance: A Stochastic Mixed-Integer Programming Framework with Scenario-Based Risk Decomposition” — authored by Jayavarshan Kuppusamy (Founder, Fiscalogix · Independent Researcher), dated June 2026. The paper includes a reference Python implementation of the EFI engine and SMIP optimizer in its appendix.",
+          "This page represents a research contribution and mathematical decision framework — not a SaaS product, a generic AI chatbot, a dashboard showcase or a marketing landing page. Everything shown here — the formulation, the parameters, the reported results — is drawn directly from the paper.",
+        ],
+      },
+      reflection: {
+        heading: "What this paper is really about",
+        body: [
+          "It would be simpler to optimize a shipment portfolio purely for expected financial value and stop there — most portfolio-optimization exercises do exactly that. That's also the version that looks fine on average and fails exactly when a portfolio can least afford it: a cluster of delay penalties, a counterparty default, a tariff shock landing in the same quarter.",
+          "This framework takes the harder path on purpose: every candidate action is evaluated across simulated scenarios, and the objective — the Enterprise Financial Index — explicitly penalizes the worst part of that distribution through CVaR, not just its average. Treating downside risk as a first-class term in the objective function, alongside a capital budget constraint that's honestly reported as sometimes binding, is what a shipment-level financial optimization system should look like when real capital is at stake.",
+        ],
+      },
+    },
+    order: 13,
+  },
 ];

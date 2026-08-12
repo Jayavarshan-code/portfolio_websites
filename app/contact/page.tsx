@@ -89,7 +89,7 @@ export default function ContactPage() {
           </span>
           <div>
             <p className="text-sm font-medium text-foreground">Phone</p>
-            <p className="mt-1 text-sm text-muted-foreground">Local firms often prefer a call.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Available 24/7, 365 days.</p>
             <div className="mt-3 flex flex-col gap-1.5">
               {phoneNumbers.map((phone) => (
                 <a

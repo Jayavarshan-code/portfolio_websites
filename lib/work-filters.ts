@@ -10,7 +10,8 @@ export const WORK_FILTERS: FilterOption[] = [
   { value: "all", label: "All" },
   { value: "products", label: "Products", workType: "product" },
   { value: "workflows", label: "Workflows", workType: "workflow" },
-  { value: "research", label: "Research", workType: "research" },
+  // Research tab temporarily hidden — re-add once the research content is polished.
+  // { value: "research", label: "Research", workType: "research" },
 ];
 
 export function resolveWorkFilter(value: string | null): FilterOption {

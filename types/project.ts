@@ -146,6 +146,8 @@ export interface CaseStudyContent {
   solution: CaseStudySolution;
   architecture: CaseStudyArchitecture;
   capabilities: ProjectCapability[];
+  /** Overrides the default "What the platform does" heading above the capability tabs — use for non-product case studies (e.g. research). */
+  capabilitiesHeading?: string;
   aiApproach: CaseStudyTextBlock;
   evidenceModel: CaseStudyEvidenceModel;
   technicalArchitecture?: TechnicalArchitecture;

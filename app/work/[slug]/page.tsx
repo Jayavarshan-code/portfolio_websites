@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </p>
       </CaseStudySection>
 
-      <CaseStudySection eyebrow="Capabilities" title="What the platform does">
+      <CaseStudySection eyebrow="Capabilities" title={caseStudy.capabilitiesHeading ?? "What the platform does"}>
         <CapabilityTabs capabilities={caseStudy.capabilities} />
       </CaseStudySection>
 
