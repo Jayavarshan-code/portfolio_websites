@@ -13,7 +13,10 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="text-xs font-medium tracking-[0.15em] text-muted-foreground uppercase">
           {project.category}
         </p>
-        <Badge variant="secondary" className="w-fit max-w-full shrink self-start text-wrap whitespace-normal sm:shrink-0">
+        <Badge
+          variant="secondary"
+          className="h-auto w-fit max-w-full shrink self-start overflow-visible text-wrap whitespace-normal leading-relaxed sm:shrink-0"
+        >
           {project.statusLabel}
         </Badge>
       </div>
