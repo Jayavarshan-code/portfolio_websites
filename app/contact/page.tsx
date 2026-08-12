@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Mail } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Mail, Phone } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,11 @@ const contactMethods = [
   },
 ];
 
+const phoneNumbers = [
+  { display: "+91 89038 94648", href: "tel:+918903894648" },
+  { display: "+91 86108 59572", href: "tel:+918610859572" },
+];
+
 export default function ContactPage() {
   return (
     <div className="container-page py-16 sm:py-20">
@@ -56,7 +61,7 @@ export default function ContactPage() {
         </Link>
       </div>
 
-      <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {contactMethods.map((method) => (
           <a
             key={method.label}
@@ -77,6 +82,27 @@ export default function ContactPage() {
             </div>
           </a>
         ))}
+
+        <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6">
+          <span className="flex size-9 items-center justify-center rounded-md border border-border bg-secondary text-brand">
+            <Phone className="size-4" strokeWidth={1.75} />
+          </span>
+          <div>
+            <p className="text-sm font-medium text-foreground">Phone</p>
+            <p className="mt-1 text-sm text-muted-foreground">Local firms often prefer a call.</p>
+            <div className="mt-3 flex flex-col gap-1.5">
+              {phoneNumbers.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-brand hover:underline"
+                >
+                  {phone.display}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
