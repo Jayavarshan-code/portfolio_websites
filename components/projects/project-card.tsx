@@ -9,11 +9,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
   const cardBody = (
     <>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <p className="text-xs font-medium tracking-[0.15em] text-muted-foreground uppercase">
           {project.category}
         </p>
-        <Badge variant="secondary" className="shrink-0">
+        <Badge variant="secondary" className="w-fit max-w-full shrink self-start text-wrap whitespace-normal sm:shrink-0">
           {project.statusLabel}
         </Badge>
       </div>

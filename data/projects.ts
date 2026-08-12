@@ -9,6 +9,7 @@ import type { Project } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "finance-operations-intelligence",
+    workType: "product",
     title: "Finance Operations Intelligence",
     category: "Finance Intelligence",
     tagline: "AI-assisted financial decision intelligence",
@@ -383,13 +384,14 @@ export const projects: Project[] = [
   },
   {
     slug: "intelligent-business-workflow-automation",
-    title: "Intelligent Business Workflow Automation",
-    category: "AI Workflow Automation",
+    workType: "workflow",
+    title: "Intelligent Document Processing",
+    category: "Workflow",
     tagline: "AI + Document Intelligence + Controlled Automation",
     shortDescription:
       "A production-oriented AI workflow engine that reads business documents, resolves them against real business records, validates them deterministically, and either routes them automatically or escalates to a human — reference-implemented as autonomous invoice, quotation and vendor-onboarding intake.",
     longDescription:
-      "Intelligent Business Workflow Automation transforms unstructured business documents into validated decisions and controlled actions. A vision-capable AI model classifies and extracts each document; everything after that — matching it to the right purchase order or vendor record, verifying it, deciding whether it's safe to process automatically — is deterministic code with no model in the loop. Ambiguous cases are never guessed at; they're escalated to a human with full evidence attached.",
+      "Intelligent Document Processing transforms unstructured business documents into validated decisions and controlled actions. A vision-capable AI model classifies and extracts each document; everything after that — matching it to the right purchase order or vendor record, verifying it, deciding whether it's safe to process automatically — is deterministic code with no model in the loop. Ambiguous cases are never guessed at; they're escalated to a human with full evidence attached.",
     tags: ["AI Automation", "Document Intelligence", "Workflow Engine", "Procurement"],
     featured: false,
     status: "in-progress",
@@ -435,7 +437,7 @@ export const projects: Project[] = [
         heading: "Why this matters",
         body: [
           "Every document sitting in an inbox waiting to be triaged is a delay before the real work — paying a vendor, awarding a quote, onboarding a supplier — can even begin. And every document rushed through without proper matching or verification is a risk the business is carrying without knowing it.",
-          "Intelligent Business Workflow Automation is built to close that gap without removing the safety checks a manual process would apply — automating the confident cases and escalating the rest, rather than forcing every document through the same shortcut.",
+          "Intelligent Document Processing is built to close that gap without removing the safety checks a manual process would apply — automating the confident cases and escalating the rest, rather than forcing every document through the same shortcut.",
         ],
       },
       solution: {
@@ -720,7 +722,7 @@ export const projects: Project[] = [
       outcome: {
         heading: "A real backend service, evaluated on categories, not invented numbers.",
         body: [
-          "Intelligent Business Workflow Automation runs as its own deployed service with a real database, a real autonomous processing loop, and a real human review path — it's presented as a working reference implementation of one workflow (Autonomous Invoice Operations), not a finished product covering every document-heavy business process.",
+          "Intelligent Document Processing runs as its own deployed service with a real database, a real autonomous processing loop, and a real human review path — it's presented as a working reference implementation of one workflow (Autonomous Invoice Operations), not a finished product covering every document-heavy business process.",
           "No production deployment, live customer usage, or measured cost/time savings are claimed here. What can be said honestly: manual document triage is replaced with deterministic, evidence-backed matching and verification; ambiguous cases are consistently escalated rather than guessed through; and every decision — automatic or human — is captured in an auditable event trail.",
         ],
       },
@@ -736,6 +738,7 @@ export const projects: Project[] = [
   },
   {
     slug: "agentic-contract-lifecycle-management",
+    workType: "product",
     title: "CounselOS AI",
     category: "Legal Tech / Agentic AI",
     tagline: "Intelligent Contract Lifecycle Management",
@@ -1069,6 +1072,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fiscalogix-ai",
+    workType: "product",
     title: "Fiscalogix AI",
     category: "Supply Chain AI / Decision Intelligence",
     tagline: "Global Trade Financial Intelligence & Decision Engine",
@@ -1412,6 +1416,7 @@ export const projects: Project[] = [
   },
   {
     slug: "counselos-procurement-cloud",
+    workType: "product",
     title: "CounselOS Procurement Cloud",
     category: "Enterprise Procurement / Procure-to-Pay",
     tagline: "Enterprise Procurement & Procure-to-Pay Platform",
@@ -1733,5 +1738,986 @@ export const projects: Project[] = [
       },
     },
     order: 5,
+  },
+  {
+    slug: "reconciliation-exception-resolution",
+    workType: "workflow",
+    title: "Reconciliation & Exception Resolution",
+    category: "Workflow",
+    tagline: "Automated transaction matching, exception handling and audit trail",
+    shortDescription:
+      "A reconciliation workflow designed to automatically match transactions against bank, invoice, payment and ERP records, classify what doesn't match as a specific exception type, and route it to a human reviewer with full matching evidence — a design case study, not a deployed system.",
+    longDescription:
+      "Reconciliation & Exception Resolution is architected around one deterministic idea: match the obvious cases automatically, using explainable rules — exact reference, amount tolerance, date tolerance, duplicate detection — and route everything else to an exception queue with the evidence a human needs to resolve it and an audit trail of the decision. The reference scope is intentionally narrow; fuzzy and many-to-many matching are designed as extension points, not claimed as built.",
+    tags: ["Concept", "Financial Controls", "Reconciliation", "Exception Management"],
+    featured: false,
+    status: "concept",
+    statusLabel: "Portfolio concept — architecture & design case study",
+    capabilities: [
+      {
+        title: "Deterministic Matching Engine",
+        description: "Exact reference, amount-tolerance and date-tolerance matching, designed to auto-clear only the confident cases.",
+      },
+      {
+        title: "Exception Classification",
+        description: "Six exception types — amount mismatch, missing reference, duplicate, unknown counterparty, partial payment, date mismatch.",
+      },
+      {
+        title: "Evidence-Backed Human Review",
+        description: "A reviewer can inspect source records, see matching evidence, and approve, reject or manually associate a match.",
+      },
+      {
+        title: "Full Audit Trail",
+        description: "Every matching attempt, rule, evidence, reviewer, decision and resolution designed to be recorded.",
+      },
+    ],
+    technologies: ["PostgreSQL (matching + audit store)", "Deterministic matching engine (reference design)", "Reviewer console (reference design)"],
+    caseStudy: {
+      heroSubtitle: "Automate the obvious matches. Surface the exceptions. Keep financial control with humans.",
+      problem: {
+        heading: "Reconciliation breaks down exactly where judgment is needed most.",
+        body: [
+          "Finance teams reconcile transactions across bank statements, invoices, payments, ERP records and purchase records — and it gets difficult wherever amounts differ, dates differ, references go missing, one payment covers multiple invoices, several transactions map to one business record, or duplicates slip in.",
+          "Most of that volume is actually straightforward — exact matches on reference, amount and date. The cost sits in the remainder: exceptions that need a human to look at evidence and decide what actually happened, which is exactly the part a spreadsheet-driven process handles least consistently.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "Every hour spent manually re-confirming an obvious match is an hour not spent on the transactions that are genuinely ambiguous — and a reconciliation process that lives in spreadsheets is only as reliable as whoever last touched it, with no consistent record of why a match was accepted.",
+          "A workflow that automates the confident matches deterministically and routes everything else to a human with evidence attached keeps financial control with people, while removing the repetitive part of the job and leaving a trail behind every decision.",
+        ],
+      },
+      solution: {
+        heading: "Match the obvious cases automatically. Queue the rest with evidence.",
+        intro: "Designed as a reference architecture with a deliberately minimal first-scope implementation, not a full reconciliation platform:",
+        items: [
+          "Normalization — source records from different systems (bank, invoice, payment, ERP, purchase) are normalized into one comparable transaction shape before matching begins",
+          "Reference / entity resolution — counterparties and references are resolved against known business records",
+          "Matching engine — reference scope: exact reference matching, amount tolerance, date tolerance",
+          "Duplicate detection — a transaction that appears to already have a match or record is flagged instead of reprocessed",
+          "Match classification — every candidate is classified as matched (auto-clear) or exception; nothing sits ambiguous",
+          "Exception queue — amount mismatch, missing reference, duplicate transaction, unknown counterparty, partial payment and date mismatch each carry their own type and evidence",
+          "Human review — a reviewer inspects source records and matching evidence, approves or rejects a proposed match, manually associates records, and records a resolution reason",
+          "Audit trail — every matching attempt, rule used, evidence, reviewer, decision, timestamp and resolution designed to be recorded",
+        ],
+      },
+      architecture: {
+        heading: "Deterministic matching first. AI never produces the financial result.",
+        intro:
+          "Reconciliation has to be explainable, so the matching engine is designed as deterministic rule evaluation — never a probabilistic or LLM-based match. If introduced later, AI is scoped to assisting ambiguous counterparty or text resolution upstream of matching — never to deciding the match itself.",
+        flow: ["Data Sources", "Normalization", "Reference / Entity Resolution", "Matching Engine", "Match Classification", "Auto-Clear / Exception Queue"],
+        highlightRange: [6, 6],
+        note: "Nothing in this flow is designed to be AI-driven. Matching stays deterministic and explainable end to end — the design intentionally keeps AI, if ever introduced, out of the financial result itself.",
+      },
+      capabilities: [
+        {
+          title: "Deterministic Matching Engine",
+          description: "Exact reference, amount-tolerance and date-tolerance matching — designed to auto-clear only the cases that are actually unambiguous.",
+        },
+        {
+          title: "Duplicate Detection",
+          description: "A transaction that already appears matched or recorded is flagged rather than silently reprocessed.",
+        },
+        {
+          title: "Six Exception Types",
+          description: "Amount mismatch, missing reference, duplicate transaction, unknown counterparty, partial payment and date mismatch — each classified and routed with its own evidence.",
+        },
+        {
+          title: "Evidence-First Human Review",
+          description: "A reviewer sees the same matching evidence the engine used before approving, rejecting or manually associating a record.",
+        },
+        {
+          title: "Configurable Tolerances",
+          description: "Amount and date tolerances are designed as per-client configuration, not fixed thresholds.",
+        },
+        {
+          title: "Full Audit Trail",
+          description: "Matching attempt, rule, evidence, reviewer, decision, timestamp and resolution — every step designed to be recorded, not just the final outcome.",
+        },
+      ],
+      aiApproach: {
+        heading: "Deterministic by default. AI stays out of the financial result.",
+        body: [
+          "Financial reconciliation has to be explainable to an auditor, so the reference design keeps every matching decision — exact reference, amount tolerance, date tolerance, duplicate detection — as deterministic rule evaluation with no model in the loop.",
+          "The one place AI is scoped for a possible future extension is ambiguous counterparty or reference-text resolution upstream of matching — helping normalize a messy description into a known counterparty, for example — never producing the match or the financial outcome itself. That extension is explicitly not part of the reference implementation described here.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every match — and every exception — carries its evidence.",
+        intro: "Each item a reviewer sees follows the same chain:",
+        steps: ["Match Attempt", "Rule Applied", "Evidence", "Reviewer Decision", "Resolution"],
+        note: "This is the same chain the audit trail is designed to persist — a reviewer decision without a recorded rule and evidence isn't considered a complete resolution.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a transaction becomes a cleared match or a routed exception.",
+          intro: "The reference architecture behind the matching pipeline — designed end to end as deterministic rule evaluation, with no AI stage in the reference scope.",
+          sources: ["Bank Statements", "Invoices", "Payments", "ERP Transactions", "Purchase Records"],
+          stages: [
+            { label: "Normalization", tone: "deterministic", items: ["Common transaction shape", "Currency & date normalization"] },
+            { label: "Reference / Entity Resolution", tone: "deterministic", items: ["Counterparty resolution", "Reference lookup"] },
+            { label: "Matching Engine", tone: "deterministic", items: ["Exact reference match", "Amount tolerance", "Date tolerance", "Duplicate check"] },
+            { label: "Match Classification", tone: "deterministic", items: ["Matched → auto-clear", "Unmatched → exception"] },
+            {
+              label: "Exception Queue",
+              tone: "deterministic",
+              items: ["Amount mismatch", "Missing reference", "Duplicate", "Unknown counterparty", "Partial payment", "Date mismatch"],
+            },
+            { label: "Human Review & Resolution", tone: "deterministic", items: ["Approve / reject match", "Manual association", "Resolution reason"] },
+          ],
+          businessApplication: ["Reconciliation Console", "Exception Queue", "Audit Trail"],
+          boundaryNote:
+            "Every stage in this pipeline is designed as deterministic rule evaluation — there is no AI stage in the reference scope, and none of this is described as a live, running service.",
+        },
+        backend: {
+          heading: "Reference Backend Architecture",
+          intro: "A layered reference design for how the workflow would be structured if built — not a description of a deployed service.",
+          layers: [
+            { name: "Presentation", current: ["Reconciliation console (reviewer UI)", "Exception queue view"] },
+            {
+              name: "Application / API",
+              current: ["Matching request / result API", "Reviewer decision API"],
+              note: "Designed as the boundary between the matching engine and a reviewer console — not an implemented service.",
+            },
+            {
+              name: "Matching Engine",
+              current: ["Exact reference matching", "Amount tolerance matching", "Date tolerance matching", "Duplicate detection"],
+              extensible: ["Fuzzy reference matching", "Vendor / customer matching", "One-to-many matching", "Many-to-one matching", "Partial-payment resolution"],
+              note: "Reference scope is intentionally narrow — the extension points are designed, not built.",
+            },
+            { name: "Persistence & Audit", current: ["Transaction / match / exception store", "Per-decision audit log"] },
+          ],
+          implementedLabel: "Reference design",
+          extensionLabel: "Designed extension",
+        },
+        dataModel: {
+          heading: "Conceptual Data Model",
+          note: "A conceptual model of how the workflow would reason about transactions and matches — a design artifact, not a claim about an existing database schema.",
+          chain: ["Transaction", "SourceRecord", "MatchCandidate", "MatchResult", "Exception", "Resolution", "AuditEvent"],
+          dimensions: ["SourceSystem", "Period"],
+          entities: ["Transaction", "SourceRecord", "Invoice", "Payment", "MatchCandidate", "MatchResult", "Exception", "Resolution", "AuditEvent"],
+        },
+        dataToAi: {
+          heading: "Deterministic Decision Path",
+          steps: ["Source Records", "Normalize", "Match (deterministic)", "Classify", "Auto-Clear / Exception", "Human Resolution"],
+          statement: "Deterministic rule evaluation is the source of the financial match. Nothing in the reference design lets a model decide what counts as a match.",
+        },
+        trustBoundary: {
+          heading: "What the Workflow Can and Cannot Do",
+          flow: ["Match Attempt", "Rule / Tolerance Check", "Auto-Clear or Exception", "Human Decision", "Audit Log"],
+          canDo: [
+            "Auto-clear a transaction when it matches on exact reference within amount and date tolerance",
+            "Flag a duplicate before it's reprocessed",
+            "Classify an unmatched transaction into one of six exception types with evidence attached",
+            "Present a reviewer with the same evidence the engine used to attempt the match",
+          ],
+          cannotDo: [
+            "Clear a transaction that doesn't meet the matching rule and tolerance",
+            "Resolve an exception on its own — every exception requires a human decision",
+            "Perform fuzzy, one-to-many or many-to-one matching in the reference scope",
+            "Silently drop a duplicate or unmatched transaction — everything is queued or logged",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Designed to Be Configured Per Client",
+        intro: "The matching engine is designed so rules and tolerances are configuration, not code changes, for a new client's reconciliation process.",
+        flow: ["Core Matching Engine", "Client Tolerances", "Client Source Mappings", "Client Exception Routing", "Client Reconciliation Workflow"],
+        configurableAreas: ["Amount tolerance", "Date tolerance", "Source system mappings", "Exception routing rules", "Reviewer roles"],
+        note: "This reusability model is a design intention, not a demonstrated multi-client deployment — no client configuration has actually been exercised yet.",
+      },
+      architectureStatus: {
+        heading: "Reference implementation scope vs. designed extensions",
+        current: [
+          "A deterministic matching pipeline design: normalization → reference resolution → matching → classification → exception queue → human review → audit",
+          "Reference matching scope: exact reference, amount tolerance, date tolerance, duplicate detection",
+          "Six defined exception types, each carrying its own evidence",
+          "A designed audit-trail shape: matching attempt, rule, evidence, reviewer, decision, timestamp, resolution",
+        ],
+        extensible: [
+          "Fuzzy reference matching — designed for future extension, not implemented",
+          "Vendor / customer matching beyond exact reference — designed for future extension, not implemented",
+          "One-to-many and many-to-one matching (e.g. one payment covering multiple invoices) — designed for future extension, not implemented",
+          "AI-assisted ambiguous counterparty resolution upstream of matching — a possible future extension, not part of the reference scope",
+          "A live reviewer console and API — currently a design artifact, not a running service",
+        ],
+        currentLabel: "Reference implementation scope",
+        extensibleLabel: "Designed for future extension — not implemented",
+      },
+      technologies: [
+        {
+          category: "Reference Architecture / Intended Stack",
+          items: ["PostgreSQL (transaction, match & audit store)", "Deterministic rule engine (application-layer)", "REST API boundary (reviewer console ↔ matching engine)"],
+        },
+      ],
+      outcome: {
+        heading: "A design case study, not a deployed reconciliation platform.",
+        body: [
+          "Reconciliation & Exception Resolution is presented as an architecture and design case study: a deliberately minimal, deterministic matching scope (exact reference, amount tolerance, date tolerance, duplicate detection), a defined exception taxonomy, and an audit-trail shape — none of it claimed as a live, deployed system.",
+          "What's demonstrated here is the design discipline: prefer explainable, deterministic matching over probabilistic guessing for anything touching financial reconciliation, and route everything the rules can't confidently clear to a human with evidence, not a bare flag.",
+        ],
+      },
+      reflection: {
+        heading: "What this case study is really about",
+        body: [
+          "It would be easy to design a matching engine that tries to resolve everything automatically, including the ambiguous cases, by scoring a “best guess” match. That's also the version that quietly clears something a human would have caught.",
+          "This design takes the narrower path on purpose: the reference matching scope covers only what's genuinely unambiguous, and everything else — six distinct exception types, each with its own evidence — is designed to reach a human, not get automated away. That boundary is the part of this design worth defending, even before a line of it is built.",
+        ],
+      },
+    },
+    order: 6,
+  },
+  {
+    slug: "request-approval-automation",
+    workType: "workflow",
+    title: "Request & Approval Automation",
+    category: "Workflow",
+    tagline: "Configurable policy-driven approval routing with SLA and audit",
+    shortDescription:
+      "A configurable business request workflow designed to validate requests, resolve who needs to approve them, enforce policy, and route decisions with full auditability — a design case study, not a deployed approval engine.",
+    longDescription:
+      "Request & Approval Automation is architected as a reusable policy engine: given a request type, amount and department, it's designed to resolve the correct approver sequence, route for sign-off, apply SLA reminders and escalation when approval stalls, and execute the resulting action — while the human decision itself always stays with the approver, never the system.",
+    tags: ["Concept", "Workflow Orchestration", "Approval Routing", "Policy Automation"],
+    featured: false,
+    status: "concept",
+    statusLabel: "Portfolio concept — architecture & design case study",
+    capabilities: [
+      {
+        title: "Policy-Driven Approver Resolution",
+        description: "Designed to resolve who approves a request from conditions, thresholds, departments and roles — not a hardcoded chain.",
+      },
+      {
+        title: "Sequential & Parallel Routing",
+        description: "Approval sequences designed to support both single-approver chains and multi-approver parallel sign-off.",
+      },
+      {
+        title: "SLA & Escalation",
+        description: "Pending approvals designed to trigger a reminder, then an escalation to a higher-level approver, on a configurable timer.",
+      },
+      {
+        title: "Full Audit Trail",
+        description: "Every request, policy evaluation, approver decision and escalation designed to be recorded.",
+      },
+    ],
+    technologies: ["PostgreSQL (workflow & audit store)", "Policy/rule engine (reference design)", "Notification dispatch (reference design)"],
+    caseStudy: {
+      heroSubtitle: "Turn manual approval chains into configurable, auditable workflows.",
+      problem: {
+        heading: "The hard part isn't sending an approval email. It's knowing who should approve, and what happens next.",
+        body: [
+          "Organizations run countless approval processes — purchase requests, access requests, expense requests, vendor requests, internal service requests — and the real difficulty isn't notifying someone, it's reliably determining who should approve, what policy applies, what happens if it's rejected, what happens if it's delayed, and what action should fire once it's approved.",
+          "Ad hoc approval chains built from email and spreadsheets get these questions right by convention until the day they don't — a request routes to the wrong approver, a rejection isn't communicated, or a stalled approval sits for weeks with nobody escalating it.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "An approval process without a policy engine behind it works fine until the organization changes — a new threshold, a new department, a new approver — and every one of those changes means finding and updating every place the old rule was hardcoded.",
+          "A configurable policy engine turns that maintenance burden into a data change, not a process rewrite, while giving every request the same enforced SLA, escalation path and audit trail regardless of who submitted it.",
+        ],
+      },
+      solution: {
+        heading: "Validate the request. Resolve the policy. Route the decision. Record everything.",
+        intro: "Designed as a reusable workflow engine, not a single hardcoded approval chain:",
+        items: [
+          "Validation — an incoming request is checked for completeness before it enters the workflow",
+          "Request classification — the request type determines which policy applies",
+          "Policy evaluation — conditions, thresholds, departments and roles are evaluated to determine the required approval path",
+          "Approver resolution — the specific approver(s) for this request are resolved from the policy, not hardcoded",
+          "Approval routing — sequential or parallel routing, depending on the policy",
+          "Decision handling — approved requests execute their action and update state; rejected requests notify the requester with a reason",
+          "SLA & escalation — a pending approval triggers a reminder, then escalates to a higher-level approver if it's still unresolved",
+          "Audit — every request, policy evaluation, approver decision, escalation and outcome is designed to be recorded",
+        ],
+      },
+      architecture: {
+        heading: "The system routes and enforces policy. A human makes the decision.",
+        intro:
+          "Nothing in this design approves a request automatically. The workflow's job is to resolve the correct policy and approver, route the decision, apply SLA and escalation, and execute the outcome — the approval decision itself always belongs to a human.",
+        flow: ["Request Submitted", "Validation & Classification", "Policy Evaluation", "Approver Resolution & Routing", "Human Approval Decision", "Execute Action & Audit"],
+        highlightRange: [6, 6],
+        note: "This is a policy and routing engine, not an approval authority — every “Approved” or “Rejected” outcome in this design comes from a human decision, never the system.",
+      },
+      capabilities: [
+        {
+          title: "Policy Evaluation Engine",
+          description: "Conditions, thresholds, departments and roles are designed to be evaluated per request — not hardcoded per request type.",
+        },
+        {
+          title: "Dynamic Approver Resolution",
+          description: "The correct approver(s) are resolved from policy at request time, supporting sequential and parallel routing.",
+        },
+        {
+          title: "SLA & Escalation",
+          description: "A pending approval is designed to trigger a reminder, then escalate to a higher-level approver on a configurable timer.",
+        },
+        {
+          title: "Six Approval States",
+          description: "Pending, Approved, Rejected, Cancelled, Expired and Escalated — every request has an explicit, auditable state.",
+        },
+        {
+          title: "Post-Approval Action Execution",
+          description: "An approved request is designed to trigger its configured action and update state automatically; only the decision itself requires a human.",
+        },
+        {
+          title: "Full Audit Trail",
+          description: "Every policy evaluation, approver decision and escalation designed to be recorded against the request.",
+        },
+      ],
+      aiApproach: {
+        heading: "This is a policy engine, not an AI decision-maker.",
+        body: [
+          "There's no AI in the reference design for this workflow. Approver resolution, policy evaluation and escalation are all designed as deterministic rule evaluation against configured conditions, thresholds and roles — not model inference.",
+          "The only place AI could reasonably assist in a future extension is classifying an unstructured request (e.g. a free-text description) into a known request type before policy evaluation begins — clearly out of scope for the reference design described here, and never a substitute for the approval decision itself.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every approval decision carries its policy trail.",
+        intro: "Each request is designed to carry the same chain from submission to resolution:",
+        steps: ["Request", "Policy Evaluated", "Approver Resolved", "Decision", "Action & Audit"],
+        note: "A decision without a recorded policy evaluation and approver resolution isn't considered complete in this design — the audit trail is meant to explain why a specific person was asked to approve, not just what they decided.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a request becomes an executed, audited decision.",
+          intro: "The reference architecture behind the workflow engine — deterministic policy evaluation and routing, with the approval decision itself always held by a human.",
+          sources: ["Purchase Requests", "Access Requests", "Expense Requests", "Vendor Requests", "Internal Service Requests"],
+          sourcesLabel: "Request types",
+          stages: [
+            { label: "Validation", tone: "deterministic", items: ["Completeness check", "Request classification"] },
+            { label: "Policy Evaluation", tone: "deterministic", items: ["Conditions", "Thresholds", "Department & role rules"] },
+            { label: "Approver Resolution", tone: "deterministic", items: ["Sequential routing", "Parallel routing"] },
+            { label: "Approval Routing", tone: "deterministic", items: ["Pending", "Reminder", "Escalation"] },
+            { label: "Human Decision", tone: "deterministic", items: ["Approved", "Rejected"] },
+            { label: "Execution & Audit", tone: "deterministic", items: ["Execute action", "Update state", "Notify requester", "Audit log"] },
+          ],
+          businessApplication: ["Approval Console", "Requester Portal", "Audit Trail"],
+          boundaryNote:
+            "Every stage here is designed as deterministic policy evaluation — there is no AI stage in the reference scope, and this describes a design, not a running service.",
+        },
+        backend: {
+          heading: "Reference Backend Architecture",
+          intro: "A layered reference design for how the workflow engine would be structured if built.",
+          layers: [
+            { name: "Presentation", current: ["Requester portal", "Approver console"] },
+            {
+              name: "Application / API",
+              current: ["Request submission API", "Approval decision API"],
+              note: "The designed boundary between requesters, approvers and the policy engine — not an implemented service.",
+            },
+            {
+              name: "Policy & Routing Engine",
+              current: ["Condition evaluation", "Threshold evaluation", "Sequential & parallel routing", "SLA timers & escalation"],
+              note: "Deterministic rule evaluation throughout — no model inference in the reference scope.",
+            },
+            { name: "Persistence & Audit", current: ["Request / workflow instance store", "Per-decision audit log"] },
+          ],
+          implementedLabel: "Reference design",
+          extensionLabel: "Designed extension",
+        },
+        dataModel: {
+          heading: "Conceptual Data Model",
+          note: "A conceptual model of how the engine would reason about requests and approvals — a design artifact, not a claim about an existing schema.",
+          chain: ["Request", "WorkflowDefinition", "WorkflowInstance", "ApprovalRule", "Approver", "ApprovalDecision", "AuditEvent"],
+          dimensions: ["Department", "RequestType"],
+          entities: [
+            "Request",
+            "RequestType",
+            "WorkflowDefinition",
+            "WorkflowInstance",
+            "WorkflowStep",
+            "ApprovalRule",
+            "Approver",
+            "ApprovalDecision",
+            "Escalation",
+            "Notification",
+            "AuditEvent",
+          ],
+        },
+        dataToAi: {
+          heading: "Policy-Driven Decision Path",
+          steps: ["Request", "Policy Evaluation (deterministic)", "Approver Resolution", "Human Decision", "Executed Action"],
+          statement: "Policy evaluation and routing are deterministic. The approval decision itself is never automated in this design.",
+        },
+        trustBoundary: {
+          heading: "What the Workflow Can and Cannot Do",
+          flow: ["Request", "Policy Check", "Approver Resolution", "Human Decision", "Audit Log"],
+          canDo: [
+            "Resolve the correct approver(s) for a request from configured policy",
+            "Route a request sequentially or in parallel across multiple approvers",
+            "Send a reminder and escalate a stalled approval on a configurable SLA timer",
+            "Execute the configured post-approval action once a human approves",
+          ],
+          cannotDo: [
+            "Approve or reject a request on its own — every decision requires a human",
+            "Bypass a configured policy, threshold or approver sequence",
+            "Skip the SLA/escalation path for a request that's stalled",
+            "Execute the post-approval action before a human decision is recorded",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Designed as a Reusable Workflow Engine",
+        intro: "A future client should be able to configure a new approval process without rewriting the engine.",
+        flow: ["Core Policy Engine", "Client Trigger & Conditions", "Client Approvers & Sequence", "Client SLA & Escalation", "Client Post-Approval Action"],
+        configurableAreas: ["Trigger", "Conditions", "Approvers", "Approval sequence", "SLA", "Escalation", "Post-approval action"],
+        note: "This reusability model is a design intention. No second client configuration has actually been exercised — it describes how the engine is architected to be configured, not a demonstrated multi-tenant deployment.",
+      },
+      architectureStatus: {
+        heading: "Reference implementation scope vs. designed extensions",
+        current: [
+          "A policy evaluation and routing design: validation → classification → policy evaluation → approver resolution → routing → human decision → execution → audit",
+          "Designed support for conditions, thresholds, departments, roles, sequential and parallel approval sequences",
+          "Six defined approval states: Pending, Approved, Rejected, Cancelled, Expired, Escalated",
+          "A designed SLA/escalation path: reminder → escalation → higher-level approver",
+        ],
+        extensible: [
+          "AI-assisted classification of unstructured/free-text requests into a request type — a possible future extension, not part of the reference scope",
+          "A live approver console and notification dispatch — currently a design artifact, not a running service",
+          "Multi-step conditional policies beyond the illustrative threshold example shown here — designed as configuration, not yet exercised",
+        ],
+        currentLabel: "Reference implementation scope",
+        extensibleLabel: "Designed for future extension — not implemented",
+      },
+      technologies: [
+        {
+          category: "Reference Architecture / Intended Stack",
+          items: ["PostgreSQL (workflow & audit store)", "Policy/rule engine (application-layer)", "Notification dispatch (reference design)"],
+        },
+      ],
+      outcome: {
+        heading: "A design case study for a reusable approval engine, not a deployed one.",
+        body: [
+          "Request & Approval Automation is presented as an architecture and design case study: a policy engine capable of resolving approvers dynamically, routing sequentially or in parallel, and enforcing SLA and escalation — described at the level of design, not claimed as a live, deployed system.",
+          "The illustrative threshold example used throughout (manager → manager + finance → manager + finance + director) is exactly that — an illustrative approval policy, not a real client's policy — showing how the engine is designed to be configured, not what any specific organization actually uses.",
+        ],
+      },
+      reflection: {
+        heading: "What this case study is really about",
+        body: [
+          "It would be simpler to design a single hardcoded approval chain for one process. That's also the version that breaks the moment a client's org chart, thresholds, or process changes.",
+          "This design keeps the approval decision itself with a human at every step, while treating everything else — who should approve, what policy applies, what happens when it stalls — as configuration the engine resolves. That separation, architected before a line of it is built, is the part worth defending.",
+        ],
+      },
+    },
+    order: 7,
+  },
+  {
+    slug: "data-quality-schema-intelligence",
+    workType: "workflow",
+    title: "Data Quality & Schema Intelligence",
+    category: "Workflow",
+    tagline: "Schema drift detection, data validation and quarantine workflow",
+    shortDescription:
+      "A data-quality workflow designed to detect invalid records, schema changes and downstream-impacting data issues — quarantining what fails validation instead of letting it silently propagate — a design case study, not a deployed data-quality platform.",
+    longDescription:
+      "Data Quality & Schema Intelligence is architected around a schema-diff-and-quarantine pattern: incoming data is compared against an expected schema, classified as ALLOW / WARN / BLOCK based on the type of change, and validated against a defined set of data-quality rules; anything that fails is isolated in a traceable quarantine rather than silently dropped or allowed through, with a designed remediation and reprocess path back to validation.",
+    tags: ["Concept", "Data Engineering", "Data Quality", "Schema Drift Detection"],
+    featured: false,
+    status: "concept",
+    statusLabel: "Portfolio concept — architecture & design case study",
+    capabilities: [
+      {
+        title: "Schema Diff & Impact Analysis",
+        description: "Incoming schema compared against expected schema, classified as ALLOW / WARN / BLOCK by change type.",
+      },
+      {
+        title: "Data Quality Rule Engine",
+        description: "Completeness, uniqueness, validity, consistency, referential integrity, range and business-rule checks, designed as configurable rules.",
+      },
+      {
+        title: "Quarantine, Not Silent Drop",
+        description: "Invalid records are identified, isolated, classified and kept reprocessable — never silently discarded.",
+      },
+      {
+        title: "Pipeline Observability",
+        description: "Records processed, records rejected, rule failures and schema changes designed to be visible per run.",
+      },
+    ],
+    technologies: ["PostgreSQL (quarantine & audit store)", "Schema comparison engine (reference design)", "Rule-based validation engine (reference design)"],
+    caseStudy: {
+      heroSubtitle: "Catch bad data and schema changes before they become downstream business problems.",
+      problem: {
+        heading: "Pipelines don't usually fail loudly. They fail by quietly accepting bad data.",
+        body: [
+          "Enterprise data pipelines break when incoming data changes unexpectedly — a new column, a removed column, a renamed column, a datatype change, a spike in nulls, duplicate records, invalid values, or a broken business rule — and by the time anyone notices, the bad data has often already propagated into downstream reports or systems.",
+          "The problem isn't usually a total pipeline failure; it's a pipeline that keeps running and keeps ingesting data that no longer means what the downstream systems assume it means.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "A schema change or a data-quality issue that isn't caught at ingestion becomes a downstream investigation later — a wrong report, a broken join, a business rule silently violated — that costs far more to trace back than it would have cost to catch at the source.",
+          "Catching it at the boundary, and quarantining rather than either blocking everything or silently letting it through, keeps a pipeline both safe and recoverable.",
+        ],
+      },
+      solution: {
+        heading: "Diff the schema. Validate the data. Quarantine what fails — never drop it silently.",
+        intro: "Designed as a focused workflow demonstrating the architecture, not a claim of a complete enterprise data-quality platform:",
+        items: [
+          "Ingestion — incoming data is received from a source and prepared for schema detection",
+          "Schema detection — the incoming schema is inferred from the batch",
+          "Schema comparison — the incoming schema is diffed against the expected schema: added column, removed column, renamed column, datatype change",
+          "Impact analysis — each schema change is classified ALLOW / WARN / BLOCK based on its designed severity",
+          "Data quality validation — completeness, uniqueness, validity, consistency, referential integrity, range and business-rule checks run against records that pass the schema gate",
+          "Quarantine — invalid records are identified, isolated, classified and kept traceable and reprocessable, never silently dropped",
+          "Root cause & remediation — a quarantined batch is designed to support root-cause tagging and remediation before reprocessing",
+          "Reprocess & validate — remediated data re-enters the same validation path rather than a special-cased shortcut",
+        ],
+      },
+      architecture: {
+        heading: "Schema and data-quality checks are deterministic gates, not AI judgment calls.",
+        intro:
+          "Every classification in this design — ALLOW/WARN/BLOCK, valid/invalid — comes from deterministic rule evaluation against an expected schema and a defined rule set, not a model's interpretation of the data.",
+        flow: ["Source", "Ingestion", "Schema Detection & Comparison", "Data Quality Validation", "Valid / Quarantine", "Remediation & Reprocess"],
+        highlightRange: [6, 6],
+        note: "This is a rules-and-schema-diff design, not a model-driven one — nothing here is designed to infer whether data is valid; it's designed to check it against explicit, versioned rules.",
+      },
+      capabilities: [
+        {
+          title: "Schema Diff Engine",
+          description: "Compares incoming schema against expected schema and classifies added, removed, renamed and datatype-changed columns.",
+        },
+        {
+          title: "ALLOW / WARN / BLOCK Impact Analysis",
+          description: "Each schema change is classified by designed severity rather than treated uniformly.",
+        },
+        {
+          title: "Data Quality Rule Set",
+          description: "Completeness, uniqueness, validity, consistency, referential integrity, range and business-rule validation, designed as configurable rules.",
+        },
+        {
+          title: "Quarantine, Not Silent Drop",
+          description: "Invalid records are isolated, classified and kept reprocessable — designed so nothing disappears without a trace.",
+        },
+        {
+          title: "Root Cause & Remediation Path",
+          description: "A quarantined batch is designed to carry enough context to diagnose why it failed before reprocessing.",
+        },
+        {
+          title: "Pipeline Observability",
+          description: "Records processed, records rejected, rule failures, schema changes and processing time — designed as per-run visibility.",
+        },
+      ],
+      aiApproach: {
+        heading: "This is a rules-and-schema-diff design. There's no AI in the reference scope.",
+        body: [
+          "Every check in this design — the schema diff, the ALLOW/WARN/BLOCK classification, every data-quality rule — is deterministic rule evaluation, not model inference. That's a deliberate choice: whether a schema change is safe and whether a record is valid both need to be explainable and consistent, not probabilistic.",
+          "A plausible future extension would be an AI-assisted pass over quarantined records to suggest a likely root cause to a data engineer — clearly out of scope for the reference design here, and never something that would decide whether a record passes validation.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every quarantined record carries why it failed.",
+        intro: "Each item in the quarantine is designed to carry the same chain:",
+        steps: ["Record", "Rule Failed", "Evidence", "Classification", "Remediation"],
+        note: "A quarantined record without a recorded rule and evidence isn't considered actionable in this design — the point of quarantine is that a data engineer can look at exactly why something failed, not just that it did.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How incoming data becomes validated, or quarantined and traceable.",
+          intro: "The reference architecture behind the schema-diff-and-validation pipeline.",
+          sources: ["CSV", "JSON", "API Payload", "Database Extract"],
+          sourcesLabel: "Supported input formats (design targets)",
+          stages: [
+            { label: "Ingestion", tone: "deterministic", items: ["Batch intake", "Schema detection"] },
+            { label: "Schema Comparison", tone: "deterministic", items: ["Added / removed / renamed column", "Datatype change"] },
+            { label: "Impact Analysis", tone: "deterministic", items: ["ALLOW", "WARN", "BLOCK"] },
+            {
+              label: "Data Quality Validation",
+              tone: "deterministic",
+              items: ["Completeness", "Uniqueness", "Validity", "Consistency", "Referential integrity", "Range", "Business rules"],
+            },
+            { label: "Valid / Quarantine", tone: "deterministic", items: ["Process", "Isolate & classify"] },
+            { label: "Remediation & Reprocess", tone: "deterministic", items: ["Root cause", "Remediation", "Reprocess", "Re-validate"] },
+          ],
+          businessApplication: ["Pipeline Observability Dashboard", "Quarantine Console", "Schema Change Log"],
+          boundaryNote:
+            "Every stage here is designed as deterministic rule/schema evaluation — there is no AI stage in the reference scope, and this describes a design, not a running pipeline.",
+        },
+        backend: {
+          heading: "Reference Backend Architecture",
+          intro: "A layered reference design for how the pipeline would be structured if built.",
+          layers: [
+            { name: "Ingestion", current: ["Source adapters (CSV / JSON / API / DB extract — design targets)", "Schema inference"] },
+            {
+              name: "Schema Intelligence",
+              current: ["Schema diff engine", "Impact classification (ALLOW / WARN / BLOCK)"],
+              note: "Deterministic comparison against a versioned expected schema.",
+            },
+            {
+              name: "Data Quality Engine",
+              current: ["Completeness, uniqueness, validity, consistency, referential integrity, range and business-rule checks"],
+              extensible: ["AI-assisted root-cause suggestion on quarantined records"],
+            },
+            { name: "Quarantine & Remediation", current: ["Quarantine store", "Root-cause tagging", "Reprocess path"] },
+            { name: "Persistence & Audit", current: ["Schema version history", "Pipeline run log", "Per-record quality result"] },
+          ],
+          implementedLabel: "Reference design",
+          extensionLabel: "Designed extension",
+        },
+        dataModel: {
+          heading: "Conceptual Data Model",
+          note: "A conceptual model of how the pipeline would reason about schemas, batches and quality results — a design artifact, not a claim about an existing schema.",
+          chain: ["DataSource", "SchemaVersion", "DataBatch", "QualityResult", "QuarantineRecord", "Remediation", "PipelineRun"],
+          dimensions: ["SourceSystem", "SchemaVersion"],
+          entities: [
+            "DataSource",
+            "SchemaVersion",
+            "SchemaChange",
+            "DataBatch",
+            "DataRecord",
+            "QualityRule",
+            "QualityResult",
+            "QuarantineRecord",
+            "Remediation",
+            "PipelineRun",
+            "AuditEvent",
+          ],
+        },
+        dataToAi: {
+          heading: "Deterministic Validation Path",
+          steps: ["Incoming Data", "Schema Diff (deterministic)", "Quality Rules (deterministic)", "Valid or Quarantine", "Remediation"],
+          statement: "Schema comparison and data-quality checks are both deterministic. Nothing in the reference design lets a model decide whether data is valid.",
+        },
+        trustBoundary: {
+          heading: "What the Workflow Can and Cannot Do",
+          flow: ["Incoming Batch", "Schema / Rule Check", "Valid or Quarantine", "Remediation", "Audit Log"],
+          canDo: [
+            "Diff an incoming schema against the expected schema and classify the change ALLOW / WARN / BLOCK",
+            "Validate records against completeness, uniqueness, validity, consistency, referential integrity, range and business-rule checks",
+            "Quarantine an invalid record with the specific rule it failed attached",
+            "Track records processed, rejected, rule failures and schema changes per pipeline run",
+          ],
+          cannotDo: [
+            "Silently drop an invalid record — everything that fails validation is quarantined and traceable",
+            "Let a BLOCK-classified schema change through without remediation",
+            "Infer whether data is valid outside the defined rule set — no probabilistic judgment calls",
+            "Reprocess a quarantined record without it passing the same validation path again",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Designed to Support Multiple Input Formats and Rule Sets",
+        intro: "The same engine is designed to validate different source formats and rule sets per client, not be rebuilt per pipeline.",
+        flow: ["Core Schema & Rule Engine", "Client Expected Schema", "Client Quality Rules", "Client Source Format", "Client Pipeline"],
+        configurableAreas: ["Expected schema", "Quality rules", "ALLOW/WARN/BLOCK thresholds", "Input format (CSV / JSON / API / DB extract)", "Quarantine routing"],
+        note: "CSV, JSON, API payload and database extract are listed as design targets for the input layer — only describe a format as supported once it's actually implemented, not from this design alone.",
+      },
+      architectureStatus: {
+        heading: "Reference implementation scope vs. designed extensions",
+        current: [
+          "A schema-diff-and-validation pipeline design: ingestion → schema comparison → impact analysis → data quality validation → valid/quarantine → remediation → reprocess",
+          "A defined schema-change taxonomy: added, removed, renamed column, datatype change, each classified ALLOW / WARN / BLOCK",
+          "A defined data-quality rule set: completeness, uniqueness, validity, consistency, referential integrity, range, business-rule validation",
+          "A quarantine design that keeps invalid records identified, isolated, classified, traceable and reprocessable",
+        ],
+        extensible: [
+          "Multiple input format adapters (CSV, JSON, API payload, database extract) — design targets, not yet implemented",
+          "AI-assisted root-cause suggestion on quarantined records — a possible future extension, not part of the reference scope",
+          "A live pipeline observability dashboard — currently a design artifact, not a running service",
+        ],
+        currentLabel: "Reference implementation scope",
+        extensibleLabel: "Designed for future extension — not implemented",
+      },
+      technologies: [
+        {
+          category: "Reference Architecture / Intended Stack",
+          items: ["PostgreSQL (schema version & quarantine store)", "Schema comparison engine (application-layer)", "Rule-based validation engine (application-layer)"],
+        },
+      ],
+      outcome: {
+        heading: "A design case study for a focused data-quality workflow, not a full platform.",
+        body: [
+          "Data Quality & Schema Intelligence is presented as an architecture and design case study — a schema-diff-and-quarantine pattern with a defined rule set, described at the level of design rather than a claim of a complete, deployed enterprise data-quality platform.",
+          "The honest scope here is the architecture itself: how a schema change gets classified, how a data-quality rule failure gets isolated and made traceable, and how remediation flows back into the same validation path — not a demonstrated production pipeline.",
+        ],
+      },
+      reflection: {
+        heading: "What this case study is really about",
+        body: [
+          "It would be simpler to design a pipeline that either blocks everything on any schema change, or lets everything through and hopes downstream systems cope. Both versions eventually cause real damage — one from false alarms, the other from silently corrupted data.",
+          "This design takes the middle path on purpose: schema changes are classified by actual severity, invalid data is quarantined rather than dropped or waved through, and every failure stays traceable back to the rule it violated. That discipline, architected up front, is the part worth defending.",
+        ],
+      },
+    },
+    order: 8,
+  },
+  {
+    slug: "notification-escalation-automation",
+    workType: "workflow",
+    title: "Notification & Escalation Automation",
+    category: "Workflow",
+    tagline: "Event-driven notification, SLA timers and escalation",
+    shortDescription:
+      "A reusable event-to-action automation workflow designed to evaluate conditions, start SLA timers, send notifications and escalate unresolved events to a human — a design case study, not a deployed notification platform.",
+    longDescription:
+      "Notification & Escalation Automation is architected as a rule-driven layer over business events: an event is normalized, matched against configured conditions, and turned into an action — a notification, reminder, escalation, status update or task — with an SLA timer tracking whether it gets resolved in time. One reference scenario, an overdue invoice, is worked through end to end; the same engine is designed to generalize to other event types without being rebuilt per rule.",
+    tags: ["Concept", "Business Automation", "SLA Management", "Event-Driven Workflow"],
+    featured: false,
+    status: "concept",
+    statusLabel: "Portfolio concept — architecture & design case study",
+    capabilities: [
+      {
+        title: "Event → Condition → Action",
+        description: "Business events are designed to be normalized, matched against configured conditions, and turned into a defined action.",
+      },
+      {
+        title: "SLA Timers & Escalation",
+        description: "Every action designed to carry an SLA timer that triggers a reminder, then escalates to a human if it stays unresolved.",
+      },
+      {
+        title: "Idempotent Execution",
+        description: "Designed so the same event can never accidentally trigger a duplicate action.",
+      },
+      {
+        title: "Full Audit Trail",
+        description: "Every rule match, action, notification and resolution designed to be recorded.",
+      },
+    ],
+    technologies: ["PostgreSQL (event, rule & SLA store)", "Condition/rule engine (reference design)", "Notification dispatch (reference design)"],
+    caseStudy: {
+      heroSubtitle: "Turn business events into reliable, traceable actions — with escalation when humans need to intervene.",
+      problem: {
+        heading: "“Notify someone” rules live in email, spreadsheets and someone's memory.",
+        body: [
+          "Organizations rely on rules like “if an invoice is overdue, notify finance,” “if an approval is pending too long, escalate,” “if vendor compliance changes, alert procurement,” or “if a workflow fails, notify the owner” — but these rules are usually implemented manually, scattered across email filters, spreadsheets and disconnected systems, with no consistent way to know whether they actually fired.",
+          "The result is a class of business rule that everyone agrees should be automatic, but in practice depends on someone remembering to check.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "A notification rule that only sometimes fires is worse than no rule at all, because it creates false confidence that something is being watched. And a notification with no SLA or escalation behind it is just a message that's easy to miss.",
+          "A reusable event-to-action layer — normalize the event, evaluate the condition, act, track the SLA, escalate if it's not resolved — turns “someone should notice this” into something the system actually enforces.",
+        ],
+      },
+      solution: {
+        heading: "Normalize the event. Match the rule. Act, track, escalate.",
+        intro: "One reference scenario is worked through end to end; the engine is designed to generalize, not built to cover every scenario listed:",
+        items: [
+          "Event normalization — an incoming event (e.g. an invoice status change) is normalized into a common event shape",
+          "Condition evaluation — the event is checked against configured automation rules",
+          "Rule match — a matching rule determines the action and the notification recipient",
+          "Action & notification — the configured action fires: notification, reminder, escalation, status update, task creation, or a webhook/API call where applicable",
+          "SLA timer — the action starts an SLA timer with defined states: Created, Due, Reminder, Escalated, Resolved, Expired",
+          "Reminder & escalation — if the SLA elapses unresolved, a reminder fires, then escalation to a human if it's still unresolved",
+          "Resolution & close — a human resolves the underlying issue, and the event closes with its full trail intact",
+          "Reference scenario — invoice overdue → notify finance → 24-hour SLA → reminder → 48-hour SLA → escalate to manager → resolution → audit, worked through completely as the one fully-specified example",
+        ],
+      },
+      architecture: {
+        heading: "Rules and SLA timers are deterministic. Escalation always resolves to a human.",
+        intro:
+          "Condition evaluation, rule matching and SLA tracking are all designed as deterministic logic — there's no AI in the reference scope. The design goal is reliability and traceability, not interpretation.",
+        flow: ["Event", "Normalization & Condition Evaluation", "Action & Notification", "SLA Timer", "Reminder / Escalation", "Human Resolution"],
+        highlightRange: [6, 6],
+        note: "Escalation in this design always terminates in a human resolution step — nothing here is designed to resolve an event on its own.",
+      },
+      capabilities: [
+        {
+          title: "Event Normalization",
+          description: "Incoming events from different sources are designed to be normalized into one common event shape before rule evaluation.",
+        },
+        {
+          title: "Condition & Rule Matching",
+          description: "Business rules are designed as configurable conditions matched against normalized events — not hardcoded per event type.",
+        },
+        {
+          title: "SLA Timer with Six States",
+          description: "Created, Due, Reminder, Escalated, Resolved, Expired — every action carries an explicit, trackable SLA state.",
+        },
+        {
+          title: "Reminder → Escalation Path",
+          description: "An unresolved action is designed to trigger a reminder, then escalate to a human on a configurable timer.",
+        },
+        {
+          title: "Idempotent Action Execution",
+          description: "The same event is designed to never accidentally trigger a duplicate action — a core reliability requirement for this workflow.",
+        },
+        {
+          title: "Full Audit Trail",
+          description: "Every rule match, action, notification, escalation and resolution designed to be recorded against the event.",
+        },
+      ],
+      aiApproach: {
+        heading: "This is a rules-and-timers design. There's no AI in the reference scope.",
+        body: [
+          "Condition evaluation, rule matching and SLA tracking are all deterministic in this design — an event either matches a configured condition or it doesn't, and an SLA timer either elapses or it doesn't. That's intentional: reliability and traceability matter more here than interpretation.",
+          "No AI is designed into this workflow anywhere. If a future extension needed to interpret unstructured event content (e.g. classifying free-text incident descriptions), that would be a clearly separate, explicitly-scoped addition — not part of the reference design here.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every escalation carries why it fired.",
+        intro: "Each event is designed to carry the same chain:",
+        steps: ["Event", "Rule Matched", "Action", "SLA State", "Resolution"],
+        note: "An escalation without a recorded rule match and SLA state isn't considered complete in this design — the point of the audit trail is to show exactly why and when an event stopped being “just pending” and became something a human had to act on.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a business event becomes a tracked, escalated action.",
+          intro: "The reference architecture behind the event-to-action engine, worked through using the invoice-overdue reference scenario.",
+          sources: ["Invoice Status Change", "Approval Status Change", "Vendor Compliance Change", "Workflow Failure Event"],
+          sourcesLabel: "Example event types (invoice overdue is the fully-specified reference scenario)",
+          stages: [
+            { label: "Event Normalization", tone: "deterministic", items: ["Common event shape"] },
+            { label: "Condition Evaluation", tone: "deterministic", items: ["Rule match"] },
+            { label: "Action & Notification", tone: "deterministic", items: ["Notify", "Reminder", "Escalation", "Status update", "Task creation", "Webhook/API"] },
+            { label: "SLA Timer", tone: "deterministic", items: ["Created", "Due", "Reminder", "Escalated", "Resolved", "Expired"] },
+            { label: "Escalation", tone: "deterministic", items: ["Higher-level recipient", "Human action required"] },
+            { label: "Resolution & Audit", tone: "deterministic", items: ["Resolve", "Close", "Audit log"] },
+          ],
+          businessApplication: ["Notification Console", "SLA Dashboard", "Escalation Queue"],
+          boundaryNote:
+            "Every stage here is designed as deterministic rule and timer logic — there is no AI stage in the reference scope, and this describes a design, not a running service.",
+        },
+        backend: {
+          heading: "Reference Backend Architecture",
+          intro: "A layered reference design for how the event-to-action engine would be structured if built.",
+          layers: [
+            { name: "Event Intake", current: ["Event normalization", "Source event mapping"] },
+            {
+              name: "Rule Engine",
+              current: ["Condition evaluation", "Rule matching"],
+              note: "Deterministic condition matching — no model inference in the reference scope.",
+            },
+            {
+              name: "Action & SLA Engine",
+              current: ["Action dispatch (notification, reminder, escalation, status update, task)", "SLA timer state machine"],
+              note: "Designed with idempotency as a first-class requirement — the same event is not meant to trigger a duplicate action.",
+            },
+            { name: "Persistence & Audit", current: ["Event / rule / action store", "SLA state history", "Per-escalation audit log"] },
+          ],
+          implementedLabel: "Reference design",
+          extensionLabel: "Designed extension",
+        },
+        dataModel: {
+          heading: "Conceptual Data Model",
+          note: "A conceptual model of how the engine would reason about events, rules and SLA state — a design artifact, not a claim about an existing schema.",
+          chain: ["Event", "AutomationRule", "Action", "SLATimer", "Escalation", "Resolution", "AuditEvent"],
+          dimensions: ["EventType", "Recipient"],
+          entities: ["Event", "AutomationRule", "Condition", "WorkflowInstance", "Action", "Notification", "SLATimer", "Escalation", "Resolution", "AuditEvent"],
+        },
+        dataToAi: {
+          heading: "Deterministic Event-to-Action Path",
+          steps: ["Event", "Normalize", "Match Rule (deterministic)", "Action + SLA Timer", "Escalate if Unresolved", "Human Resolution"],
+          statement: "Rule matching and SLA tracking are both deterministic. Escalation in this design always resolves to a human action, never an automated one.",
+        },
+        trustBoundary: {
+          heading: "What the Workflow Can and Cannot Do",
+          flow: ["Event", "Condition Match", "Action + SLA Timer", "Escalation", "Audit Log"],
+          canDo: [
+            "Normalize an incoming event and match it against configured conditions",
+            "Fire a notification, reminder, status update or task when a rule matches",
+            "Track an SLA timer through Created, Due, Reminder, Escalated, Resolved and Expired states",
+            "Escalate an unresolved action to a higher-level recipient on a configurable timer",
+          ],
+          cannotDo: [
+            "Resolve the underlying issue on its own — escalation always terminates in a human action",
+            "Trigger a duplicate action for the same event — idempotency is a designed requirement, not an afterthought",
+            "Interpret unstructured event content — matching is against configured, structured conditions only",
+            "Silently fail an action without recording it — every failure is designed to be logged, not dropped",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Designed to Generalize Beyond the Reference Scenario",
+        intro: "One scenario (invoice overdue) is fully worked through; the engine is designed to support others as configuration, not new code.",
+        flow: ["Core Event Engine", "Client Event Types", "Client Conditions & Rules", "Client SLA Timers", "Client Escalation Paths"],
+        configurableAreas: ["Event type", "Condition / rule definition", "Action type", "SLA duration", "Escalation recipient & path"],
+        note: "Approval overdue, vendor compliance change, budget threshold reached, data pipeline failure and contract expiry are named as the kinds of events this engine is designed to generalize to — none of them are built as reference scenarios here; only invoice overdue is worked through end to end.",
+      },
+      architectureStatus: {
+        heading: "Reference implementation scope vs. designed extensions",
+        current: [
+          "An event-to-action pipeline design: normalization → condition evaluation → action & notification → SLA timer → reminder → escalation → human resolution → audit",
+          "One fully-specified reference scenario: invoice overdue → notify finance → 24-hour SLA → reminder → 48-hour SLA → escalate to manager → resolution → audit",
+          "A defined SLA state machine: Created, Due, Reminder, Escalated, Resolved, Expired",
+          "Idempotency treated as a first-class design requirement — the same event is designed to never trigger a duplicate action",
+        ],
+        extensible: [
+          "Additional reference scenarios beyond invoice overdue (approval overdue, vendor compliance change, budget threshold, pipeline failure, contract expiry) — named as design targets, not built",
+          "A live notification dispatch and SLA dashboard — currently a design artifact, not a running service",
+          "Webhook/API action execution against real external systems — designed, not exercised against a live endpoint",
+        ],
+        currentLabel: "Reference implementation scope",
+        extensibleLabel: "Designed for future extension — not implemented",
+      },
+      technologies: [
+        {
+          category: "Reference Architecture / Intended Stack",
+          items: [
+            "PostgreSQL (event, rule & SLA store)",
+            "Condition/rule engine (application-layer)",
+            "Notification dispatch (reference design)",
+          ],
+        },
+      ],
+      outcome: {
+        heading: "A design case study for a reusable event-to-action engine, not a deployed one.",
+        body: [
+          "Notification & Escalation Automation is presented as an architecture and design case study — a rule-driven event-to-action engine with SLA tracking and escalation, worked through completely for one reference scenario (invoice overdue), described at the level of design rather than a claim of deployed notification infrastructure.",
+          "No production email or messaging infrastructure is claimed here — the notification dispatch layer is a reference design, meant to sit behind whatever a real deployment would actually use to send a message.",
+        ],
+      },
+      reflection: {
+        heading: "What this case study is really about",
+        body: [
+          "It would be simpler to design one-off notification rules per event type. That's also the version that becomes a pile of special cases the moment a second event type needs the same reminder-then-escalate pattern.",
+          "This design keeps the event-to-action shape generic — normalize, match, act, track SLA, escalate — and treats idempotency as a hard requirement from the start, not something bolted on after a duplicate-notification incident. Working through one scenario completely, rather than sketching five shallowly, is the part of this design worth defending.",
+        ],
+      },
+    },
+    order: 9,
+  },
+  {
+    slug: "abvie",
+    workType: "research",
+    title: "ABVIE — Automated Business Valuation & Intelligence Engine",
+    category: "Research",
+    tagline: "Deterministic valuation computation, AI interpretation",
+    shortDescription:
+      "Ongoing research into deterministic financial computation and AI interpretation — keeping business valuation math inside validated, testable engines and using language models only to explain and narrate results, never to calculate them.",
+    longDescription:
+      "ABVIE explores the same separation principle behind Finance Operations Intelligence — deterministic computation, AI interpretation — as its own dedicated line of research, focused specifically on business valuation math rather than financial operations reporting.",
+    tags: ["Research", "Deterministic Computation", "AI Interpretation"],
+    featured: false,
+    status: "concept",
+    statusLabel: "Research — full write-up in progress",
+    capabilities: [],
+    technologies: [],
+    order: 10,
+  },
+  {
+    slug: "revm",
+    workType: "research",
+    title: "REVM",
+    category: "Research",
+    tagline: "Research & engineering — details forthcoming",
+    shortDescription: "Full write-up in progress.",
+    longDescription: "Full write-up in progress.",
+    tags: [],
+    featured: false,
+    status: "concept",
+    statusLabel: "Research — full write-up in progress",
+    capabilities: [],
+    technologies: [],
+    order: 11,
+  },
+  {
+    slug: "financial-twin",
+    workType: "research",
+    title: "Financial Twin",
+    category: "Research",
+    tagline: "Research & engineering — details forthcoming",
+    shortDescription: "Full write-up in progress.",
+    longDescription: "Full write-up in progress.",
+    tags: [],
+    featured: false,
+    status: "concept",
+    statusLabel: "Research — full write-up in progress",
+    capabilities: [],
+    technologies: [],
+    order: 12,
   },
 ];

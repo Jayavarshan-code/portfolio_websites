@@ -129,7 +129,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           <CaseStudySection title={caseStudy.technicalArchitecture.backend.heading}>
             <p className="max-w-2xl text-muted-foreground">{caseStudy.technicalArchitecture.backend.intro}</p>
             <div className="mt-8">
-              <BackendLayers layers={caseStudy.technicalArchitecture.backend.layers} />
+              <BackendLayers
+                layers={caseStudy.technicalArchitecture.backend.layers}
+                implementedLabel={caseStudy.technicalArchitecture.backend.implementedLabel}
+                extensionLabel={caseStudy.technicalArchitecture.backend.extensionLabel}
+              />
             </div>
           </CaseStudySection>
 
@@ -175,6 +179,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
               <ArchitectureStatus
                 current={caseStudy.architectureStatus.current}
                 extensible={caseStudy.architectureStatus.extensible}
+                currentLabel={caseStudy.architectureStatus.currentLabel}
+                extensibleLabel={caseStudy.architectureStatus.extensibleLabel}
               />
             </CaseStudySection>
           )}

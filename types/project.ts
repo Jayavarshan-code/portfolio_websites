@@ -1,5 +1,7 @@
 export type ProjectStatus = "live" | "in-progress" | "concept";
 
+export type WorkType = "product" | "workflow" | "research";
+
 export interface ProjectCapability {
   title: string;
   description: string;
@@ -82,6 +84,10 @@ export interface TechnicalArchitectureBackend {
   heading: string;
   intro: string;
   layers: BackendLayer[];
+  /** Overrides the default "Implemented today" legend label — use for concept case studies where nothing is actually built yet. */
+  implementedLabel?: string;
+  /** Overrides the default "Extension point" legend label. */
+  extensionLabel?: string;
 }
 
 export interface TechnicalArchitectureDataModel {
@@ -127,6 +133,10 @@ export interface ArchitectureStatus {
   heading: string;
   current: string[];
   extensible: string[];
+  /** Overrides the default "Current MVP" column label — use for concept case studies where nothing is actually built yet. */
+  currentLabel?: string;
+  /** Overrides the default "Architecture ready for extension" column label. */
+  extensibleLabel?: string;
 }
 
 export interface CaseStudyContent {
@@ -154,6 +164,7 @@ export interface CaseStudyContent {
  */
 export interface Project {
   slug: string;
+  workType: WorkType;
   title: string;
   category: string;
   tagline: string;

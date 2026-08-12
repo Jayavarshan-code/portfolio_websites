@@ -14,7 +14,15 @@ function LayerBadge({ label, tone }: { label: string; tone: "current" | "extensi
   );
 }
 
-export function BackendLayers({ layers }: { layers: BackendLayer[] }) {
+export function BackendLayers({
+  layers,
+  implementedLabel = "Implemented today",
+  extensionLabel = "Extension point",
+}: {
+  layers: BackendLayer[];
+  implementedLabel?: string;
+  extensionLabel?: string;
+}) {
   return (
     <div className="space-y-3">
       {layers.map((layer, index) => (
@@ -39,11 +47,11 @@ export function BackendLayers({ layers }: { layers: BackendLayer[] }) {
       <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-secondary ring-1 ring-border" aria-hidden="true" />
-          Implemented today
+          {implementedLabel}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full border border-dashed border-border" aria-hidden="true" />
-          Extension point
+          {extensionLabel}
         </span>
       </div>
     </div>
