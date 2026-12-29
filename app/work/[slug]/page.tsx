@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, Code, ExternalLink } from "lucide-react";
 
 import { CaseStudyHero } from "@/components/projects/case-study-hero";
 import { CaseStudySection } from "@/components/projects/case-study-section";
@@ -13,6 +13,9 @@ import { IntakePreview } from "@/components/projects/intake-preview";
 import { ContractPreview } from "@/components/projects/contract-preview";
 import { FiscalogixPreview } from "@/components/projects/fiscalogix-preview";
 import { ProcurementPreview } from "@/components/projects/procurement-preview";
+import { RiskDiffPreview } from "@/components/projects/risk-diff-preview";
+import { TableRagPreview } from "@/components/projects/table-rag-preview";
+import { FilingAnalystPreview } from "@/components/projects/filing-analyst-preview";
 import { SystemFlowDiagram } from "@/components/projects/system-flow-diagram";
 import { BackendLayers } from "@/components/projects/backend-layers";
 import { DataModelDiagram } from "@/components/projects/data-model-diagram";
@@ -50,14 +53,42 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
   const { caseStudy } = project;
 
+  const linkClass = cn(buttonVariants({ variant: "outline" }), "gap-1.5");
+  const actions =
+    project.githubUrl || project.paperUrl || project.demoUrl ? (
+      <>
+        {project.githubUrl && (
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <Code className="size-4" />
+            Code on GitHub
+          </a>
+        )}
+        {project.paperUrl && (
+          <a href={project.paperUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <BookOpen className="size-4" />
+            Read the paper
+          </a>
+        )}
+        {project.demoUrl && (
+          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <ExternalLink className="size-4" />
+            Live demo
+          </a>
+        )}
+      </>
+    ) : undefined;
+
   return (
     <>
-      <CaseStudyHero title={project.title} subtitle={caseStudy.heroSubtitle} tags={project.tags}>
+      <CaseStudyHero title={project.title} subtitle={caseStudy.heroSubtitle} tags={project.tags} actions={actions}>
         {slug === "finance-operations-intelligence" && <FinancePreview />}
         {slug === "intelligent-business-workflow-automation" && <IntakePreview />}
         {slug === "agentic-contract-lifecycle-management" && <ContractPreview />}
         {slug === "fiscalogix-ai" && <FiscalogixPreview />}
         {slug === "counselos-procurement-cloud" && <ProcurementPreview />}
+        {slug === "sec-risk-diff" && <RiskDiffPreview />}
+        {slug === "fin-table-rag" && <TableRagPreview />}
+        {slug === "filing-analyst" && <FilingAnalystPreview />}
       </CaseStudyHero>
 
       <CaseStudySection eyebrow="The problem" title={caseStudy.problem.heading}>
@@ -204,7 +235,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       </CaseStudySection>
 
       {caseStudy.reusability && (
-        <CaseStudySection eyebrow="Client reusability" title={caseStudy.reusability.heading} muted>
+        <CaseStudySection
+          eyebrow={caseStudy.reusabilityEyebrow ?? "Client reusability"}
+          title={caseStudy.reusability.heading}
+          muted
+        >
           <p className="max-w-2xl text-muted-foreground">{caseStudy.reusability.intro}</p>
           <div className="mt-10">
             <EvidenceModel steps={caseStudy.reusability.flow} />

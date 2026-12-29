@@ -8,6 +8,876 @@ import type { Project } from "@/types/project";
  */
 export const projects: Project[] = [
   {
+    slug: "sec-risk-diff",
+    workType: "product",
+    title: "SEC Risk Diff",
+    category: "Financial NLP",
+    tagline: "What changed in a company's 10-K risk factors — every claim backed by a verified quote",
+    shortDescription:
+      "Compares the Item 1A risk factors of a company's two latest 10-K filings, labels every risk new, removed, modified or unchanged, and lets a local LLM explain only what changed — with code checking that every quote exists verbatim in the filing. 106 companies, 212 filings, 5,773 risks.",
+    longDescription:
+      "SEC Risk Diff downloads 10-K filings from SEC EDGAR, finds Item 1A, splits it into individual risks using the filing's own styling, and aligns each risk with last year's version by code. Only the risks that changed go to a local language model, together with the exact sentences that were added and deleted; every quote the model returns is checked character by character against the filing before it counts.",
+    tags: ["SEC Filings", "RAG", "Verified Quotes", "Local LLM"],
+    featured: false,
+    latest: true,
+    status: "in-progress",
+    statusLabel: "Open source · evaluated",
+    githubUrl: "https://github.com/Jayavarshan-code/sec-risk-diff",
+    capabilities: [
+      {
+        title: "Risk Segmentation",
+        description: "Splits Item 1A into individual risks and categories from the filing's own HTML styling, with exact character offsets.",
+      },
+      {
+        title: "Year-over-Year Alignment",
+        description: "Pairs every risk with last year's version by code and labels it new, removed, modified or unchanged.",
+      },
+      {
+        title: "Verified Quotes",
+        description: "A quote counts only if the same words, in the same order and case, are found inside the risk it is attributed to.",
+      },
+      {
+        title: "Grounded Q&A and Agent",
+        description: "Questions over the filings through Postgres + pgvector retrieval, a multi-turn chat and a LangGraph agent — each quote re-checked.",
+      },
+    ],
+    technologies: [
+      "Python",
+      "PostgreSQL 16 + pgvector",
+      "Ollama (qwen3, nomic-embed-text)",
+      "LangGraph",
+      "SEC EDGAR",
+    ],
+    caseStudy: {
+      heroSubtitle: "Reading what a company added to its risk factors this year — with every quote proven to be in the filing.",
+      problem: {
+        heading: "Risk factors change every year. Finding what actually changed takes hours.",
+        body: [
+          "A 10-K's Item 1A runs to dozens of risks and tens of thousands of words, and most of it is carried over from last year with small edits. An analyst who wants to know what is new — a new risk about AI, a dropped supplier dependency, a sentence added to the litigation risk — has to read both years side by side.",
+          "A language model asked to “summarise what changed” makes this faster but not safer: it can quote sentences that are not in the filing, call a reworded risk new, or miss a single added sentence inside a long risk. In a filing review, an invented quote is worse than no answer.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "Changes to risk factors are where companies disclose new exposures first — regulation, supply chains, cybersecurity, AI. They matter to analysts, auditors and compliance teams, and every one of those readers needs to check the claim against the filing before relying on it.",
+          "SEC Risk Diff is built so that the check is already done: the structure and the comparison are computed by code, the model only explains, and a quote that is not in the filing is flagged instead of shown as evidence.",
+        ],
+      },
+      solution: {
+        heading: "Twelve stages, from EDGAR to a verified year-over-year report.",
+        intro: "Every stage is working code, run on 212 real filings — not a mockup:",
+        items: [
+          "Acquire — a polite EDGAR client (identified User-Agent, rate-limited, retried) downloads the two latest 10-Ks of each company",
+          "Store — raw bytes kept untouched with their SHA-256 and source URL, and a lineage record for every parse and segmentation",
+          "Parse & validate — HTML becomes canonical text, Item 1A is located, and a quality gate flags encoding damage, truncation and segmentation oddities",
+          "Segment — Item 1A is split into individual risks and categories from the filing's own styling; a risk heading is recognised by its form (a full sentence), not by one style",
+          "Align — each risk is paired with last year's by TF-IDF similarity and labelled new, removed, modified or unchanged, by code",
+          "Analyse — only changed risks go to a local LLM, with the exact added and deleted sentences found by code",
+          "Verify — every quote is checked verbatim against the cited risk, with an exact character span; unverified findings are kept but flagged",
+          "Retrieve & ask — chunks and embeddings in Postgres + pgvector power search, a multi-turn chat and a LangGraph agent that re-checks every quote",
+        ],
+      },
+      architecture: {
+        heading: "Code does everything it can do exactly. The model only explains what changed.",
+        intro:
+          "Downloading, parsing, segmentation, alignment and quote verification are deterministic code. The language model is called only for changed risks, only to explain them, and its output passes through the verifier before it counts as evidence.",
+        flow: [
+          "EDGAR 10-K Filings",
+          "Parse & Segment Item 1A",
+          "Year-over-Year Alignment",
+          "Changed Risks Only",
+          "LLM Explanation",
+          "Quote Verifier",
+          "Verified Report",
+        ],
+        highlightRange: [4, 4],
+        note: "The verifier sits after the model, not before: a finding is “verified” only if every quote it uses was found word for word in the filing.",
+      },
+      capabilitiesHeading: "What it does",
+      reusabilityEyebrow: "Extensibility",
+      capabilities: [
+        {
+          title: "Risk Segmentation",
+          description:
+            "The same style means different things in different filings (bold is a risk at Microsoft, a category at Apple), so segmentation keys on form: a risk heading is a full sentence, a category is a short label. Every line of Item 1A is accounted for exactly once.",
+        },
+        {
+          title: "Year-over-Year Alignment",
+          description:
+            "Risks are paired one-to-one by TF-IDF similarity above a 0.35 cutoff; a pair is unchanged when the text is at least 98.5% identical, otherwise modified. Unpaired risks are new or removed.",
+        },
+        {
+          title: "Quote Verification",
+          description:
+            "Same words, same order, same case, inside the risk the quote is attributed to. Whitespace, curly quotes and dash styles are ignored; paraphrase and ellipses are not. Every verified quote carries an exact character span.",
+        },
+        {
+          title: "Quality Flags",
+          description:
+            "Encoding damage, missing Item 1A, very large risks, short topic-label headings and other oddities are flagged per filing, so a doubtful parse is visible rather than silently trusted.",
+        },
+        {
+          title: "Grounded Retrieval",
+          description:
+            "9,824 chunks with embeddings in Postgres + pgvector (HNSW), searchable by vector, keyword or both, with filters by company and filing.",
+        },
+        {
+          title: "Chat and Agent",
+          description:
+            "A multi-turn chat keeps its history in Postgres, and a LangGraph agent routes, retrieves, verifies and repairs; a quote found in another retrieved passage is re-attributed, not dropped.",
+        },
+        {
+          title: "Lineage and Reports",
+          description:
+            "Every filing, parse, segmentation and index run is recorded with hashes, and analysis reports are stored alongside them, so any finding can be traced back to the exact bytes it came from.",
+        },
+      ],
+      aiApproach: {
+        heading: "Local models, temperature zero, and a verifier the model cannot talk past.",
+        body: [
+          "All models run locally through Ollama — qwen3 for analysis and nomic-embed-text for embeddings — on a free Colab GPU, with temperature 0, so answers stay factual and runs are repeatable. No paid API is used.",
+          "The model receives only the risks that changed, together with the exact inserted and deleted passages found by code, so it explains a real difference instead of looking for one. Each finding records which model produced it and is marked verified, partial, unverified or error from its quotes.",
+          "There is deliberately no mock model in the product. The tests script their own fakes, including fakes that lie, to prove the verifier catches them.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every claim traces back to the bytes it came from.",
+        intro: "The chain behind each finding:",
+        steps: ["Raw filing (SHA-256)", "Item 1A risk", "Aligned pair", "LLM finding", "Verified quote + offsets"],
+        note: "A real quote used to support a wrong conclusion is not caught by the verifier — it proves the words are in the filing, not that the reasoning is right. That limit is stated rather than hidden.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a filing becomes a verified comparison.",
+          intro: "The pipeline as it runs today on 106 companies, from EDGAR to the report and the question-answering layer.",
+          sources: ["SEC EDGAR (10-K)", "Annual-report exhibits (Wells Fargo, U.S. Bancorp)"],
+          stages: [
+            {
+              label: "Acquire & Store",
+              tone: "deterministic",
+              items: ["Identified, rate-limited EDGAR client", "Raw bytes + SHA-256", "Lineage manifest"],
+            },
+            {
+              label: "Parse & Validate",
+              tone: "deterministic",
+              items: ["Canonical text with styles", "Item 1A location", "Quality gate"],
+            },
+            {
+              label: "Segment & Align",
+              tone: "deterministic",
+              items: ["Risks, categories, offsets", "TF-IDF pairing", "New / removed / modified / unchanged"],
+            },
+            {
+              label: "Explain Changes",
+              tone: "ai",
+              items: ["Local LLM (qwen3)", "Changed risks only", "Added and deleted sentences supplied"],
+            },
+            {
+              label: "Verify",
+              tone: "deterministic",
+              items: ["Verbatim quote check", "Exact character spans", "Verified / partial / unverified"],
+            },
+          ],
+          boundaryLabel: "Deterministic structure → AI explanation → deterministic verification",
+          businessApplication: ["Year-over-Year Report", "Semantic Search", "Chat", "LangGraph Agent"],
+          boundaryNote: "The model sits between two layers of code: it only sees what code found changed, and nothing it says counts until code has found its quotes in the filing.",
+        },
+        backend: {
+          heading: "Backend Architecture",
+          intro: "A layered view of the real, working system.",
+          layers: [
+            {
+              name: "Interface",
+              current: ["Command line (fetch, align, analyze, report, ask, chat, agent)", "Markdown / JSON reports"],
+            },
+            {
+              name: "Ingestion & Parsing",
+              current: ["EDGAR client with retries and paging", "HTML → canonical text", "Item 1A locator and cross-reference ends", "Quality flags"],
+            },
+            {
+              name: "Comparison Core",
+              current: ["Style- and form-based risk segmentation", "TF-IDF alignment", "Verbatim quote verifier"],
+              note: "Zero model involvement — deterministic and covered by 642 offline tests.",
+            },
+            {
+              name: "AI Layer",
+              current: ["Ollama: qwen3 (analysis), nomic-embed-text (embeddings)", "LangGraph agent", "Temperature 0"],
+            },
+            {
+              name: "Persistence",
+              current: ["PostgreSQL 16 + pgvector (Docker)", "Companies, filings, risks, chunks, embeddings", "Alignments, findings, evidence, chat history, lineage"],
+              extensible: ["10-Q and 8-K filings", "Following Item 1A pointers into every exhibit type"],
+              note: "CHECK constraints enforce that verified evidence carries offsets.",
+            },
+          ],
+        },
+        dataModel: {
+          heading: "Filing & Risk Data Model",
+          note: "the main tables in the Postgres store, simplified.",
+          chain: ["Company", "Filing", "Risk", "Alignment", "Finding", "Evidence (quote + offsets)"],
+          dimensions: ["Fiscal year", "Category"],
+          entities: [
+            "Company",
+            "Filing",
+            "Risk",
+            "Chunk",
+            "Embedding",
+            "AnalysisRun",
+            "Alignment",
+            "Finding",
+            "Evidence",
+            "Conversation",
+            "Message",
+            "Lineage record",
+            "Stored report",
+          ],
+        },
+        dataToAi: {
+          heading: "From raw filing to verified finding",
+          steps: ["Raw 10-K", "Item 1A", "Individual Risks", "Aligned Pairs", "Changed Sentences", "LLM Finding", "Verified Quote"],
+          highlightRange: [5, 5],
+          statement: "The model explains differences that code has already found — and code checks every word it quotes.",
+        },
+        trustBoundary: {
+          heading: "What the model can and cannot do",
+          flow: ["Changed Risk + Diff", "LLM", "Proposed Finding", "Quote Verifier", "Report"],
+          canDo: [
+            "Explain what a changed risk now says, in plain words",
+            "Quote passages from the filing to support its explanation",
+            "Answer questions from retrieved passages",
+          ],
+          cannotDo: [
+            "Decide which risks are new, removed or modified — code does",
+            "See risks that did not change",
+            "Get a quote accepted that is not verbatim in the filing",
+            "Mark its own finding as verified",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Built to extend to more filings and more companies",
+        intro: "The pipeline already runs unchanged across 106 companies with very different filing styles.",
+        flow: ["EDGAR Ingestion", "Parser & Segmenter", "Alignment", "Verifier", "Reports & Q&A"],
+        configurableAreas: ["Company universe", "Similarity thresholds", "Quality-flag thresholds", "Embedding recipe", "Model choice", "Search mode"],
+        note: "Every parser fix was tested on old code first and checked against a full re-parse snapshot, so a fix for one company could not quietly change another's results. New filing types such as 10-Qs would be real engineering work, not a setting.",
+      },
+      architectureStatus: {
+        heading: "What is built and measured vs. what is next",
+        current: [
+          "106 companies, 212 filings (the two latest 10-Ks of each), 5,773 risks — every filing's Item 1A found",
+          "Alignment scored against hand-labelled keys for 4 companies (91 pairs): Apple pairing 28/28, unchanged-vs-modified 25/27",
+          "Analysis with qwen3:4b — Apple: 21/21 analyses and 61/61 quotes verified, 13 of 15 key changes found; Microsoft: 17/17 and 47/47, 11 of 13",
+          "9,824 chunks, all embedded, in Postgres + pgvector; chat, ask and a LangGraph agent with quote re-checking",
+          "642 offline tests; the model is faked in tests, including fakes that lie",
+        ],
+        extensible: [
+          "More hand-labelled alignment keys (today one labeller, 4 companies)",
+          "A plain-text segmentation mode for filings without styling (Intel stays flagged)",
+          "10-Q, 20-F and 8-K filings",
+          "Following Item 1A references into every exhibit type",
+          "An answer set written by someone other than the author",
+        ],
+      },
+      technologies: [
+        {
+          category: "Data & Storage",
+          items: ["Python", "SEC EDGAR", "PostgreSQL 16 + pgvector (HNSW)", "Docker"],
+        },
+        {
+          category: "AI",
+          items: ["Ollama", "qwen3:4b / qwen3:8b", "nomic-embed-text", "LangGraph", "Colab T4 GPU"],
+        },
+        {
+          category: "Methods",
+          items: ["Style- and form-based segmentation", "TF-IDF alignment", "Verbatim quote verification", "Hybrid vector + keyword search"],
+        },
+        {
+          category: "Quality",
+          items: ["pytest (642 tests, offline)", "Regression snapshots", "Hand-labelled answer keys"],
+        },
+      ],
+      outcome: {
+        heading: "A working comparison pipeline, measured where it can be and honest where it cannot.",
+        body: [
+          "SEC Risk Diff runs on 212 real filings for 106 companies. Where hand-labelled answers exist, the numbers are measured: alignment pairing 28 of 28 on Apple, 25 of 27 unchanged-vs-modified calls, and every quote in the Apple and Microsoft analyses verified. Everything else is checked by counts that look sensible and is described that way.",
+          "No production use or user numbers are claimed. The labels were written by one person, the alignment cannot match a risk reworded beyond recognition, and the verifier proves words are present, not that a conclusion is right.",
+        ],
+      },
+      reflection: {
+        heading: "What this project is really about",
+        body: [
+          "The quick version of this tool sends both filings to a model and asks what changed. It produces fluent answers with quotes that look real — and some of them are not in the filing.",
+          "This build puts the model between two layers of code: code decides what changed, the model explains it, and code proves every quote is there before it is shown. That ordering is what makes the output something an analyst can check rather than something they have to trust.",
+        ],
+      },
+    },
+    order: 1,
+  },
+  {
+    slug: "fin-table-rag",
+    workType: "product",
+    title: "Fin Table RAG",
+    category: "Financial RAG",
+    tagline: "Exact figures from SEC filings, with the row they came from — 99.1% on a clean test",
+    shortDescription:
+      "Table-aware RAG over inline XBRL: the model only plans the question and sometimes picks a line item, while code reads the exact dollars, computes changes and margins, and verifies every cited fact. 99.1% (785 of 792) on questions for 45 companies never used in tuning; plain text-chunk RAG scored 12%.",
+    longDescription:
+      "Fin Table RAG answers numeric questions about 10-K filings — revenue, net income, assets, year-over-year changes, margins — using only local models. Plain RAG fails on financial tables: it loses “in millions”, picks the wrong year's column and does the arithmetic wrong. Modern 10-Ks tag every number in their statements (inline XBRL), so code can read each figure exactly; a verifier re-reads every cited fact before an answer is allowed out, and the system refuses when it is not sure.",
+    tags: ["RAG", "Inline XBRL", "Evaluation", "Local LLM"],
+    featured: false,
+    latest: true,
+    status: "in-progress",
+    statusLabel: "Open source · re-checkable results",
+    githubUrl: "https://github.com/Jayavarshan-code/fin-table-rag",
+    capabilities: [
+      {
+        title: "Exact Figures from XBRL",
+        description: "Every tagged number is stored with its period, unit, scale and the table row it sits in — no reading numbers from text.",
+      },
+      {
+        title: "Code Does the Arithmetic",
+        description: "Changes and margins are computed in code from dollar values, so unit and subtraction errors cannot occur.",
+      },
+      {
+        title: "Verifier and Refusals",
+        description: "Cited facts are re-read and numbers recomputed; anything that fails becomes a refusal with a reason.",
+      },
+      {
+        title: "Measured Against Baselines",
+        description: "Plain RAG and a stronger hybrid-search RAG were run on the same questions, with 95% confidence ranges.",
+      },
+    ],
+    technologies: [
+      "Python",
+      "Inline XBRL parser",
+      "PostgreSQL + pgvector",
+      "Ollama (qwen3:8b, nomic-embed-text)",
+      "Colab T4 GPU",
+    ],
+    caseStudy: {
+      heroSubtitle: "Financial questions answered with the exact figure and the row it came from — and a refusal when the evidence is not there.",
+      problem: {
+        heading: "Plain RAG reads financial tables as text — and gets the numbers wrong.",
+        body: [
+          "A 10-K's statements are tables of numbers printed “in millions”, with several years side by side. Text-chunk RAG flattens them into text, so a model answers 61,160 for $61,160,000,000, reads the wrong year's column, does the subtraction wrong, or never retrieves the right table at all.",
+          "Measured on 811 held-out questions for 48 companies, plain RAG with the same local model was right 12% of the time. 225 answers had the right digits and the wrong unit, and 257 answerable questions were wrongly refused because the right table was not among the retrieved chunks.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "In finance a wrong number is expensive and a refusal is cheap. A system that is fluent but wrong one time in eight cannot be used for analysis, audit or reporting, however good the prose looks.",
+          "Fin Table RAG shows that the fix is architectural, not a better prompt: a stronger baseline with hybrid search, more chunks and a scale note in front of every chunk scored 10% against 11% for plain RAG on the same questions. The multiplication and the arithmetic have to move into code.",
+        ],
+      },
+      solution: {
+        heading: "Seven steps from question to verified answer.",
+        intro: "The model plans and sometimes chooses; code does everything else:",
+        items: [
+          "Plan — the model returns the kind of question (lookup, change, ratio), the line items in standard words and the period; wording rules in code override its guesses",
+          "Company and dates — found by code from the full company name, so an unknown company or a date with no figure is refused",
+          "Candidates — every company-wide dollar figure ranked by how well the XBRL concept and row labels cover the line item, with balance-sheet and flow filters",
+          "Choice — if exactly one candidate has an identical row label, code takes it; otherwise the model picks, and is asked again with the options reversed — if the two picks differ, the system refuses",
+          "Sanity — the parent company's figure is preferred, and impossible answers (equity above assets, net income above revenue) are refused",
+          "Compute — dollars come from the fact store with scale and sign applied; changes and margins are computed in code",
+          "Verify — cited facts are re-read from the store and the numbers recomputed; anything that fails becomes a refusal, and other figures with the same label are shown, not hidden",
+        ],
+      },
+      architecture: {
+        heading: "The model plans. Code finds, reads, computes and verifies.",
+        intro:
+          "Only two steps involve the model: understanding the question, and choosing between candidate line items when code cannot decide. Every number in an answer comes from the filing's own tags through code.",
+        flow: [
+          "Question",
+          "Plan (LLM)",
+          "Company, Dates & Candidates",
+          "Choice (code, or LLM with order check)",
+          "Exact Dollars & Arithmetic",
+          "Verifier",
+          "Answer or Refusal",
+        ],
+        highlightRange: [1, 1],
+        note: "When the model is asked to choose, it is asked twice with the options in reverse order. Two different picks mean a refusal — a cheap way to catch a guess.",
+      },
+      capabilitiesHeading: "What it does",
+      reusabilityEyebrow: "Extensibility",
+      capabilities: [
+        {
+          title: "Exact Figures from XBRL",
+          description:
+            "An inline-XBRL parser stores every tagged number with its concept, period, unit, scale, dimensions and the table and row label it appears in — 1.29 million facts across 522 filings for 105 companies.",
+        },
+        {
+          title: "Code Does the Arithmetic",
+          description:
+            "Values come out of the store already in dollars, with scale and sign applied, and changes and margins are computed in code — so the unit and subtraction errors of text RAG cannot occur.",
+        },
+        {
+          title: "Order-Reversal Consistency Check",
+          description:
+            "When the model chooses between line items it answers twice with the options reversed; if the picks differ, the system refuses rather than trusting either one.",
+        },
+        {
+          title: "Verifier",
+          description:
+            "Re-reads every cited fact (exists, company-wide, dollars, right period, same value) and recomputes the numbers. In a stress test it rejected 728 of 728 corrupted answers and accepted all 182 correct ones.",
+        },
+        {
+          title: "Refusals with Reasons",
+          description:
+            "Unknown companies, periods with no figure, impossible values and inconsistent picks are refused and the reason is given — all 77 unanswerable questions in the clean test were refused.",
+        },
+        {
+          title: "Re-checkable Results",
+          description:
+            "The 792 clean-test questions, their exact answers and the system's answers are committed; one command re-scores them with no GPU and no database.",
+        },
+        {
+          title: "Baselines and GPU Benchmark",
+          description:
+            "Plain RAG and a stronger BM25 + vector baseline run on the same questions; a benchmark script measures the model server's prefill, decode and parallel throughput.",
+        },
+      ],
+      aiApproach: {
+        heading: "A small local model, used only where language is needed.",
+        body: [
+          "Everything runs on qwen3:8b and nomic-embed-text through Ollama on a free Colab T4 GPU, at temperature 0 — no paid API. On that GPU the server reads prompts at about 1,170 tokens per second and writes about 35 tokens per second, one request at a time, which is why the design keeps model calls to a minimum.",
+          "The model's planner output is treated as a suggestion: regular expressions on the wording decide things like “latest” versus “prior” year, and the planner's own flags are ignored where code can do better. In finance, a confident wrong number is the failure to avoid, so the consistency check stays on even though it raises refusals.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Every answer cites the fact, the row and the table.",
+        intro: "The chain behind each answer:",
+        steps: ["XBRL fact", "Table row & title", "Dollar value", "Computed answer", "Verifier pass"],
+        note: "The verifier checks that an answer matches its cited facts; it cannot tell that the cited line item is the wrong one. All 7 clean-test misses were exactly that — a wrong line item, such as BlackRock's contract revenue instead of net revenue.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a question becomes a verified figure.",
+          intro: "The table-aware pipeline end to end, from the filing's tags to the answer.",
+          sources: ["SEC EDGAR 10-K (inline XBRL)"],
+          stages: [
+            {
+              label: "Fact Store",
+              tone: "deterministic",
+              items: ["Inline-XBRL parser", "Facts with period, unit, scale, row, table", "One row per distinct figure"],
+            },
+            {
+              label: "Plan",
+              tone: "ai",
+              items: ["Kind: lookup / change / ratio", "Line items in standard words", "Period"],
+            },
+            {
+              label: "Resolve & Rank",
+              tone: "deterministic",
+              items: ["Company and dates by code", "Wording rules", "Candidate line items ranked"],
+            },
+            {
+              label: "Choose",
+              tone: "ai",
+              items: ["Code if one exact label", "Else model pick, asked twice in reverse order"],
+            },
+            {
+              label: "Compute & Verify",
+              tone: "deterministic",
+              items: ["Dollars, change, margin in code", "Sanity checks", "Cited facts re-read"],
+            },
+          ],
+          boundaryLabel: "AI suggests → code decides and computes",
+          businessApplication: ["Answer with cited row", "Refusal with reason", "Evaluation reports"],
+          boundaryNote: "The model appears twice, and both times it proposes rather than decides: code resolves the company, the period and the figure, and the verifier has the last word.",
+        },
+        backend: {
+          heading: "Backend Architecture",
+          intro: "A layered view of the working system.",
+          layers: [
+            {
+              name: "Interface",
+              current: ["Command-line demo and comparison", "Resumable evaluation runs"],
+            },
+            {
+              name: "Table-Aware Pipeline",
+              current: ["Planner", "Candidate ranking", "Consistency check", "Calculator", "Verifier"],
+            },
+            {
+              name: "Fact Store",
+              current: ["Inline-XBRL parser", "facts and unique_facts tables", "Postgres or SQLite with the same schema"],
+              note: "Unit tests run on SQLite; candidate figures for all 105 companies were identical on both stores.",
+            },
+            {
+              name: "Baselines & Measurement",
+              current: ["Plain text-chunk RAG (pgvector)", "Stronger BM25 + vector RAG", "Wilson 95% ranges", "GPU benchmark"],
+            },
+            {
+              name: "Model Serving",
+              current: ["Ollama on Colab T4", "qwen3:8b, nomic-embed-text", "Embedding cache in Postgres"],
+              extensible: ["Larger chat models on the same questions", "Parallel request slots on the server"],
+            },
+          ],
+        },
+        dataModel: {
+          heading: "Fact Store Data Model",
+          note: "the main tables in the Postgres store, simplified.",
+          chain: ["Filing", "Fact", "Unique figure", "Candidate", "Answer", "Verifier result"],
+          dimensions: ["Period", "Unit & scale"],
+          entities: [
+            "Filing",
+            "Fact",
+            "UniqueFact",
+            "Concept",
+            "Period",
+            "Dimensions",
+            "TableRow",
+            "TableTitle",
+            "EmbeddingCache",
+            "TextChunk",
+            "EvalRun",
+            "EvalRow",
+          ],
+        },
+        dataToAi: {
+          heading: "From tagged number to answer",
+          steps: ["Inline XBRL Tag", "Fact (dollars)", "Ranked Candidates", "Model Choice (if needed)", "Computed Answer", "Verified Answer"],
+          highlightRange: [3, 3],
+          statement: "Numbers come from the filing's tags through code. The model never writes a number into an answer.",
+        },
+        trustBoundary: {
+          heading: "What the model can and cannot do",
+          flow: ["Question", "Model Plan", "Code Candidates", "Model Choice", "Code Compute & Verify"],
+          canDo: [
+            "Say what kind of question it is and which line items it means",
+            "Choose between candidate line items when code cannot decide",
+            "Say that none of the candidates fits",
+          ],
+          cannotDo: [
+            "Read or write a number in the answer",
+            "Do arithmetic or unit conversion",
+            "Override a refusal from the verifier or the sanity checks",
+            "Answer when its two choices disagree",
+          ],
+        },
+      },
+      reusability: {
+        heading: "Designed to generalise, and tested on companies it never saw",
+        intro: "The same pipeline answers for any company whose statements are tagged — the clean test used 45 companies never looked at during development.",
+        flow: ["Any 10-K with inline XBRL", "Fact Store", "Table-Aware Pipeline", "Verifier", "Answer"],
+        configurableAreas: ["Company set", "Question kinds", "Wording rules", "Consistency check on or off", "Model choice", "Scoring tolerance"],
+        note: "A set stops being clean the moment anything is tuned on it, so the results are reported in three kinds — tuned, tuned after looking, and clean — and only the clean one is used as the headline.",
+      },
+      architectureStatus: {
+        heading: "What is measured vs. what is next",
+        current: [
+          "Clean test, 45 companies never used for tuning: 99.1% (785 of 792; 95% range 98–100%), 0 unit errors, 0 answerable questions wrongly refused, median 2.2 seconds",
+          "Plain text-chunk RAG on 811 held-out questions: 12% (95% range 10–14%)",
+          "Stronger baseline (BM25 + vector, scale notes) on 121 sampled questions: 10%, against 11% plain and 96% table-aware on the same questions (table-aware tuned on them)",
+          "Hand-worded questions: 91% (32 of 35)",
+          "1.29 million facts from 522 filings — five fiscal years for 105 companies — in Postgres",
+        ],
+        extensible: [
+          "Per-share, segment and breakdown questions",
+          "Multi-company comparisons",
+          "A question set written by someone else (the generated questions share one template)",
+          "Embedding the 312 newly loaded filings for the text baseline",
+          "The baseline run on the clean test, for a clean head-to-head",
+        ],
+      },
+      technologies: [
+        {
+          category: "Data & Storage",
+          items: ["Python", "Inline XBRL", "PostgreSQL + pgvector (HNSW)", "SQLite (tests)", "Docker"],
+        },
+        {
+          category: "AI",
+          items: ["Ollama", "qwen3:8b", "nomic-embed-text", "Colab T4 GPU"],
+        },
+        {
+          category: "Retrieval & Evaluation",
+          items: ["BM25 + vector reciprocal rank fusion", "Wilson confidence intervals", "Order-reversal consistency check", "GPU benchmark (prefill, decode, parallel)"],
+        },
+      ],
+      outcome: {
+        heading: "A measured result that anyone can re-score.",
+        body: [
+          "On questions for 45 companies never used during development, the system answered 785 of 792 correctly, refused all 77 unanswerable questions and made no unit errors. The answers and the scoring rules are committed, and one command re-scores them without a GPU or a database.",
+          "The limits are stated with the result: only tagged, company-wide dollar figures; one figure, change or margin per question; questions generated from one template, so the 91% on hand-worded questions is the more cautious guide to messier wording.",
+        ],
+      },
+      reflection: {
+        heading: "What this project is really about",
+        body: [
+          "The common way to build financial Q&A is to retrieve text and let a model read the number. That is fast to build and, measured here, right about one time in ten.",
+          "This build moves the parts a model is bad at — units, column choice, arithmetic — into code, keeps the model for the parts that need language, and measures the difference honestly on questions it never saw. A better prompt did not close the gap; a different division of labour did.",
+        ],
+      },
+    },
+    order: 2,
+  },
+  {
+    slug: "filing-analyst",
+    workType: "product",
+    title: "Filing Analyst",
+    category: "Financial AI",
+    tagline: "What changed in the risks, next to what happened to the numbers",
+    shortDescription:
+      "Joins SEC Risk Diff and Fin Table RAG for 105 companies: a code-only filing brief puts risk-factor changes next to reported figures, and a rules-based router sends each question to the risk data, the figures pipeline, both, or a refusal. Router: 97.8% on held-out questions.",
+    longDescription:
+      "Filing Analyst answers questions about one company and one year by combining two systems without changing either. Risk questions are answered by code with verbatim quotes and character offsets; figure questions go to the table-aware pipeline; combined questions get both answers side by side, with an explicit note that a risk and a figure are separate evidence, not cause and effect.",
+    tags: ["Question Routing", "SEC Filings", "Grounded Answers", "Evaluation"],
+    featured: false,
+    latest: true,
+    status: "in-progress",
+    statusLabel: "Open source · combines both",
+    githubUrl: "https://github.com/Jayavarshan-code/filing-analyst",
+    capabilities: [
+      {
+        title: "Filing Brief (No Model)",
+        description: "New, removed, modified and unchanged risks next to six headline figures, each with its source — the same output every time.",
+      },
+      {
+        title: "Rules-Based Router",
+        description: "Names the company, then routes to risks, figures, both or a refusal — 97.8% on the held-out test half.",
+      },
+      {
+        title: "Risk Answers by Code",
+        description: "Topic, change and exclusion questions answered with verbatim quotes windowed around the topic word.",
+      },
+      {
+        title: "Honest Refusals",
+        description: "Two-company, cross-company and multi-year-range questions are refused with a reason instead of half-answered.",
+      },
+    ],
+    technologies: ["Python", "PostgreSQL", "SEC Risk Diff", "Fin Table RAG", "Rules-based router"],
+    caseStudy: {
+      heroSubtitle: "One company, one year: what changed in its risk factors, next to what happened to its reported figures.",
+      problem: {
+        heading: "Risks and numbers live in the same filing, but in different tools.",
+        body: [
+          "A 10-K says what a company now worries about in its risk factors and what actually happened in its statements. An analyst usually reads them separately — one tool for text, another for numbers — and joins them in their head.",
+          "A single chatbot over both is tempting but risky: it blends a risk and a figure into a story (“revenue fell because of the new tariff risk”) that the filing never states, and it answers questions it cannot really support.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "Putting the two kinds of evidence side by side saves real reading time, but only if each piece stays traceable and the system does not invent the link between them.",
+          "Filing Analyst keeps each answer on the path that can prove it: code for the risk text, the verified table pipeline for the figures, and a refusal for questions neither can answer honestly.",
+        ],
+      },
+      solution: {
+        heading: "A brief that needs no model, and a router that knows when to refuse.",
+        intro: "Both parts run on the same 105 companies, joined by their SEC identifier:",
+        items: [
+          "Filing brief — counts of new, removed, modified and unchanged risks, each new risk with a quote and its character range, the most-changed risks with the sentences added",
+          "Headline figures — revenue, operating income, net income, cash from operations, total assets and total liabilities for the same two years, each with the fact ids behind it",
+          "Router — names the company, then decides from word lists whether the question is about risks, figures, both or neither",
+          "Risk answers — by code: which risks are new, removed or modified, or which mention a topic, each with a verbatim quote and offsets",
+          "Figure answers — sent to the table-aware pipeline, which reads, computes and verifies the figure or refuses",
+          "Combined answers — both side by side, with a note that they are separate evidence",
+          "Refusals — for unknown companies, two-company comparisons, cross-company questions and multi-year ranges, each with the reason",
+        ],
+      },
+      architecture: {
+        heading: "Route first, then answer on the path that can prove it.",
+        intro:
+          "The router and the risk answers are pure code. The only model involvement is inside the figures pipeline, where the model plans and sometimes chooses a line item, and code does the rest.",
+        flow: ["Question", "Company Resolution", "Rules-Based Router", "Risk Data (code)", "Figures Pipeline", "Side-by-Side Answer"],
+        highlightRange: [4, 4],
+        note: "A risk-only question never calls a model, so it needs no GPU and gives the same answer every time.",
+      },
+      capabilitiesHeading: "What it does",
+      reusabilityEyebrow: "Extensibility",
+      capabilities: [
+        {
+          title: "Filing Brief (No Model)",
+          description:
+            "Run on all 105 companies: 101 give a full brief. IBM, U.S. Bancorp and Wells Fargo keep their statements in an exhibit with no tagged data, and Progressive has none of the headline items — for those four the brief shows the risk side and says no figures matched.",
+        },
+        {
+          title: "Rules-Based Router",
+          description:
+            "Word lists for risks, figures, changes and filler, plus company resolution by name and ticker. Scored on 170 labelled questions split into dev and test halves: 97.8% (89 of 91) on the held-out half.",
+        },
+        {
+          title: "Topic and Change Questions",
+          description:
+            "“Does Tesla mention tariffs?” finds the risks that mention the topic and says whether each is new; quotes are windowed around the topic word so the evidence shows it.",
+        },
+        {
+          title: "Exclusions",
+          description: "“Regulation but not antitrust” keeps the first topic and drops risks about the second.",
+        },
+        {
+          title: "Refusals with Reasons",
+          description:
+            "Two named companies, cross-company questions and multi-year ranges are refused with a reason, because the data holds one company's two latest filings at a time.",
+        },
+        {
+          title: "Reworded-Risk Fallback",
+          description: "When a “what's new” question finds no new risk, the answer shows the most reworded risks instead of an empty reply.",
+        },
+        {
+          title: "Questions and Results in Postgres",
+          description: "The labelled question set and stored result files are loaded into their own schema, so evaluations can be queried and compared.",
+        },
+      ],
+      aiApproach: {
+        heading: "A router made of word lists, on purpose.",
+        body: [
+          "The router uses no model. Its job is to send a question to the place that can prove the answer, and a list of words is predictable, fast and testable — a question phrased without any of them is refused rather than guessed.",
+          "The router was tuned on the dev half of the question set only; the test half was scored once and its misses were not used for tuning. The same author wrote the router and most questions, so the vocabularies are correlated — a set written by someone else is the fairer next test, and the write-up says so.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Two kinds of evidence, never merged into one story.",
+        intro: "For a combined question the answer keeps them apart:",
+        steps: ["Risk change + verbatim quote", "Figure + XBRL fact id", "Shown side by side", "No causal claim"],
+        note: "An audit of 85 real risk questions found 0 quotes missing from the filings; answers with topic problems fell from 25 to 3 after the fixes described above.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "How a question reaches the right evidence.",
+          intro: "The routing and answering flow over the two underlying projects.",
+          sources: ["SEC Risk Diff (risk text)", "Fin Table RAG (tagged figures)"],
+          stages: [
+            {
+              label: "Resolve",
+              tone: "deterministic",
+              items: ["Company by name or ticker", "Two-company and cross-company checks"],
+            },
+            {
+              label: "Route",
+              tone: "deterministic",
+              items: ["Risk words", "Figure words", "Change and topic words", "Time-range check"],
+            },
+            {
+              label: "Risk Answer",
+              tone: "deterministic",
+              items: ["New / removed / modified", "Topic match with exclusions", "Verbatim quote + offsets"],
+            },
+            {
+              label: "Figure Answer",
+              tone: "ai",
+              items: ["Table-aware pipeline", "Model plans, code computes and verifies"],
+            },
+          ],
+          boundaryLabel: "Code routes and answers risks → figures pipeline with a model planner",
+          businessApplication: ["Filing Brief", "ask command", "Router evaluation"],
+          boundaryNote: "Everything up to the figures pipeline is code. The figures pipeline uses a model only to plan and choose, inside its own verified design.",
+        },
+        backend: {
+          heading: "Backend Architecture",
+          intro: "A thin layer over two existing systems, changing neither.",
+          layers: [
+            {
+              name: "Interface",
+              current: ["brief, ask, eval-router and store commands"],
+            },
+            {
+              name: "Routing",
+              current: ["Company resolution", "Word lists and regex rules", "Exclusion and refusal rules"],
+              note: "57 tests on made-up data; no database or model needed.",
+            },
+            {
+              name: "Risk Path",
+              current: ["Reads SEC Risk Diff's Postgres store", "Quote windowing", "Reworded-risk fallback"],
+            },
+            {
+              name: "Figures Path",
+              current: ["Calls Fin Table RAG's pipeline", "Fiscal years matched within ten days"],
+              extensible: ["End-to-end run of the combined path against the model"],
+            },
+            {
+              name: "Persistence",
+              current: ["Labelled questions and results in their own Postgres schema"],
+            },
+          ],
+        },
+        dataModel: {
+          heading: "Joined Data Model",
+          note: "how the two projects' data is joined, simplified.",
+          chain: ["Company (CIK)", "Filing pair", "Risk changes", "Headline figures", "Brief / Answer"],
+          dimensions: ["Fiscal year", "Question kind"],
+          entities: ["Company", "Filing", "Risk", "Alignment", "Fact", "Route", "Answer", "EvalQuestion", "StoredResult"],
+        },
+        dataToAi: {
+          heading: "From question to grounded answer",
+          steps: ["Question", "Company", "Route", "Risk Evidence (code)", "Figure Evidence (pipeline)", "Side-by-Side Answer"],
+          highlightRange: [4, 4],
+          statement: "Each answer stays on the path that can prove it — and the system says so when no path can.",
+        },
+        trustBoundary: {
+          heading: "What the system can and cannot do",
+          flow: ["Question", "Router", "Evidence Path", "Answer or Refusal"],
+          canDo: [
+            "Answer what risks are new, removed or modified, with verbatim quotes",
+            "Find risks that mention a topic, with exclusions",
+            "Give a reported figure with its source fact, through the verified pipeline",
+            "Show risk and figure evidence side by side",
+          ],
+          cannotDo: [
+            "Claim that a risk caused a result",
+            "Compare two companies in one answer",
+            "Answer about years beyond the two latest filings",
+            "Understand a topic by meaning — topic search is word matching",
+          ],
+        },
+      },
+      reusability: {
+        heading: "A pattern for combining verified systems",
+        intro: "Filing Analyst adds a routing layer over two systems that each prove their own answers, instead of merging them into one model.",
+        flow: ["Verified System A", "Verified System B", "Router", "Side-by-Side Answer"],
+        configurableAreas: ["Word lists", "Company resolution", "Refusal rules", "Brief contents", "Figures shown"],
+        note: "Adding a third source — say, earnings-call text — would mean a new path with its own evidence, not a change to the existing two.",
+      },
+      architectureStatus: {
+        heading: "What is built and measured vs. what is next",
+        current: [
+          "Code-only filing brief for 105 companies; 101 with full figures",
+          "Rules-based router: 97.8% (89 of 91; 95% range 92.3–99.4%) on the held-out test half, from 89.0% before broadening",
+          "Risk answers by code with verbatim quotes, topic windows, exclusions and refusals",
+          "Audit of 85 real risk questions: 0 quotes missing from the filings",
+          "57 tests; questions and results stored in Postgres",
+        ],
+        extensible: [
+          "End-to-end run of the combined risk-and-figure path against the model",
+          "A question set written by someone other than the router's author",
+          "Meaning-based topic search using the existing embeddings",
+          "More than the two latest filings per company",
+        ],
+      },
+      technologies: [
+        {
+          category: "Core",
+          items: ["Python", "Rules-based router", "PostgreSQL"],
+        },
+        {
+          category: "Built On",
+          items: ["SEC Risk Diff", "Fin Table RAG", "Ollama qwen3:8b (figures path only)"],
+        },
+        {
+          category: "Evaluation",
+          items: ["Dev / test split by hash", "Wilson confidence intervals", "pytest (57 tests)"],
+        },
+      ],
+      outcome: {
+        heading: "A combined assistant that knows its limits.",
+        body: [
+          "Filing Analyst gives a deterministic brief for 101 of 105 companies and routes questions with 97.8% accuracy on held-out questions. Risk answers need no model and no GPU, and every quote in an audit of 85 real questions was found in the filing.",
+          "Routing accuracy is not answer accuracy, the router's author also wrote most test questions, and the combined path's figure side has not yet been run end to end against the model. Those limits are stated in the project, not left for a reader to find.",
+        ],
+      },
+      reflection: {
+        heading: "What this project is really about",
+        body: [
+          "The easy way to combine two systems is to put one model on top of both. It answers everything, including questions the data cannot support, and it is very good at inventing a link between a risk and a number.",
+          "This build keeps the systems separate and adds the smallest possible layer: a router that sends each question to the path that can prove it, and refuses when none can. The interesting engineering was not making it answer more — it was making it decline in the right places.",
+        ],
+      },
+    },
+    order: 3,
+  },
+  {
     slug: "finance-operations-intelligence",
     workType: "product",
     title: "Finance Operations Intelligence",
@@ -380,7 +1250,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 1,
+    order: 4,
   },
   {
     slug: "intelligent-business-workflow-automation",
@@ -734,7 +1604,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 2,
+    order: 5,
   },
   {
     slug: "agentic-contract-lifecycle-management",
@@ -1068,7 +1938,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 3,
+    order: 6,
   },
   {
     slug: "fiscalogix-ai",
@@ -1412,7 +2282,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 4,
+    order: 7,
   },
   {
     slug: "counselos-procurement-cloud",
@@ -1737,7 +2607,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 5,
+    order: 8,
   },
   {
     slug: "reconciliation-exception-resolution",
@@ -1966,7 +2836,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 6,
+    order: 9,
   },
   {
     slug: "request-approval-automation",
@@ -2201,7 +3071,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 7,
+    order: 10,
   },
   {
     slug: "data-quality-schema-intelligence",
@@ -2441,7 +3311,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 8,
+    order: 11,
   },
   {
     slug: "notification-escalation-automation",
@@ -2668,7 +3538,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 9,
+    order: 12,
   },
   {
     slug: "abvie",
@@ -2686,7 +3556,7 @@ export const projects: Project[] = [
     statusLabel: "Research — full write-up in progress",
     capabilities: [],
     technologies: [],
-    order: 10,
+    order: 13,
   },
   {
     slug: "revm",
@@ -2702,7 +3572,7 @@ export const projects: Project[] = [
     statusLabel: "Research — full write-up in progress",
     capabilities: [],
     technologies: [],
-    order: 11,
+    order: 14,
   },
   {
     slug: "financial-twin",
@@ -2718,7 +3588,7 @@ export const projects: Project[] = [
     statusLabel: "Research — full write-up in progress",
     capabilities: [],
     technologies: [],
-    order: 12,
+    order: 15,
   },
   {
     slug: "cvar-supply-chain-finance-optimization",
@@ -2991,6 +3861,6 @@ export const projects: Project[] = [
         ],
       },
     },
-    order: 13,
+    order: 16,
   },
 ];

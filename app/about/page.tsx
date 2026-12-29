@@ -32,6 +32,12 @@ const whatIBuild = [
     description:
       "AI systems for functions such as finance, procurement, legal operations, and other business processes where automation needs to be reliable, explainable, and connected to real operational outcomes.",
   },
+  {
+    number: "04",
+    title: "RAG & AI Evaluation",
+    description:
+      "Retrieval-augmented systems over documents and financial tables that cite their evidence, measured against baselines on held-out questions with confidence ranges — so accuracy is a number, not an impression.",
+  },
 ];
 
 const credentials = [
@@ -77,10 +83,10 @@ export default function AboutPage() {
       <div>
         <p className="text-xs font-medium tracking-[0.2em] text-brand uppercase">What I build</p>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-          My projects span three connected areas.
+          My projects span four connected areas.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
           {whatIBuild.map((item) => (
             <div key={item.number} className="flex flex-col gap-3 bg-card p-6">
               <span className="font-mono text-sm text-muted-foreground">{item.number}</span>
@@ -99,7 +105,8 @@ export default function AboutPage() {
         </p>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           My engineering background spans Python, SQL, data engineering, cloud platforms,
-          APIs, automation, and modern AI systems, while my MBA has strengthened my
+          APIs, automation, and modern AI systems — including retrieval-augmented generation
+          (RAG), local LLM serving and the evaluation of AI systems — while my MBA has strengthened my
           understanding of finance, business analytics, financial modelling, and
           decision-making.
         </p>

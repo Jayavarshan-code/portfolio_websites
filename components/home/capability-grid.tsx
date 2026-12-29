@@ -25,6 +25,18 @@ const capabilities = [
     description:
       "Build practical AI applications around real business processes including document intelligence, copilots, contract workflows and procurement operations.",
   },
+  {
+    number: "05",
+    title: "Retrieval-Augmented Generation (RAG)",
+    description:
+      "Build RAG systems over real documents and tables — vector and keyword search, structured retrieval from tagged financial data, and answers that cite their source or refuse when the evidence isn't there.",
+  },
+  {
+    number: "06",
+    title: "AI Evaluation & Reliability",
+    description:
+      "Measure AI systems before trusting them — held-out test sets, baselines on the same questions, confidence ranges, verifiers that re-check every answer, and failure analysis that shows exactly what breaks.",
+  },
 ];
 
 export function CapabilityGrid() {

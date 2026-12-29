@@ -152,6 +152,8 @@ export interface CaseStudyContent {
   evidenceModel: CaseStudyEvidenceModel;
   technicalArchitecture?: TechnicalArchitecture;
   reusability?: ReusabilityContent;
+  /** Overrides the default "Client reusability" eyebrow above the reusability section — use for open-source or research work. */
+  reusabilityEyebrow?: string;
   architectureStatus?: ArchitectureStatus;
   technologies: TechnologyCategory[];
   outcome: CaseStudyTextBlock;
@@ -180,6 +182,10 @@ export interface Project {
   technologies: string[];
   demoUrl?: string;
   githubUrl?: string;
+  /** Link to a published paper (e.g. SSRN); shown as a button on the case-study page. */
+  paperUrl?: string;
+  /** Shown in the home page's "Latest work" section. */
+  latest?: boolean;
   caseStudy?: CaseStudyContent;
   order: number;
 }

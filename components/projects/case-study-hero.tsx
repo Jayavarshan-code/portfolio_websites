@@ -6,10 +6,12 @@ interface CaseStudyHeroProps {
   title: string;
   subtitle: string;
   tags: string[];
+  /** Links shown under the subtitle (code, paper, demo). */
+  actions?: ReactNode;
   children?: ReactNode;
 }
 
-export function CaseStudyHero({ title, subtitle, tags, children }: CaseStudyHeroProps) {
+export function CaseStudyHero({ title, subtitle, tags, actions, children }: CaseStudyHeroProps) {
   return (
     <section className="border-b border-border">
       <div className="container-page py-16 sm:py-20">
@@ -25,6 +27,7 @@ export function CaseStudyHero({ title, subtitle, tags, children }: CaseStudyHero
             {title}
           </h1>
           <p className="mt-4 max-w-2xl text-balance text-lg text-muted-foreground">{subtitle}</p>
+          {actions && <div className="mt-6 flex flex-wrap gap-3">{actions}</div>}
         </div>
         {children && <div className="mt-12">{children}</div>}
       </div>

@@ -42,9 +42,11 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  // Research entries temporarily hidden from /work — re-include once the
-  // research content is polished (see also lib/work-filters.ts).
-  const projects = getAllProjects().filter((project) => project.workType !== "research");
+  // Research is listed only when it has a full write-up (a published paper);
+  // placeholder research entries without a case study stay hidden.
+  const projects = getAllProjects().filter(
+    (project) => project.workType !== "research" || Boolean(project.caseStudy)
+  );
 
   return (
     <div className="container-page py-16 sm:py-20">

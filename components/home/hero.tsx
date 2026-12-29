@@ -9,6 +9,8 @@ const capabilities = [
   "Data Engineering",
   "Analytics",
   "AI",
+  "RAG",
+  "AI Evaluation",
   "Agentic Workflows",
   "Business Automation",
 ];

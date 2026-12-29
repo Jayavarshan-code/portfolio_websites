@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { CapabilityGrid } from "@/components/home/capability-grid";
 import { FeaturedProject } from "@/components/home/featured-project";
+import { LatestWork } from "@/components/home/latest-work";
 import { HowIWork } from "@/components/home/how-i-work";
 import { Research } from "@/components/home/research";
 import { ContactCta } from "@/components/home/contact-cta";
@@ -18,6 +19,7 @@ export default function Home() {
     <>
       <Hero />
       <CapabilityGrid />
+      <LatestWork />
       <FeaturedProject />
       <HowIWork />
       <Research />
