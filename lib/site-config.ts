@@ -9,8 +9,8 @@ export const siteConfig = {
   description:
     "Technology and analytics consultant building intelligent business systems with AI, data and automation.",
   tagline: "AI • Data • Automation",
-  // TODO: replace with the production domain before deploying.
-  url: "https://example.com",
+  // Production address (Vercel). Update here if a custom domain is added.
+  url: "https://jayavarshan-two.vercel.app",
   email: "jayavarshankuppusamy@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/jayavarshan-k/",

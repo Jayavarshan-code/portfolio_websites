@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/types/project";
@@ -41,12 +41,30 @@ export function ProjectCard({ project }: { project: Project }) {
             View case study
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </>
+        ) : project.paperUrl ? (
+          <>
+            Read the paper on SSRN
+            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </>
         ) : (
           <span className="text-muted-foreground">Case study in progress</span>
         )}
       </div>
     </>
   );
+
+  if (!hasCaseStudy && project.paperUrl) {
+    return (
+      <a
+        href={project.paperUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex flex-col rounded-2xl border border-border bg-card p-7 transition-colors hover:border-brand/40 hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+      >
+        {cardBody}
+      </a>
+    );
+  }
 
   if (!hasCaseStudy) {
     return (

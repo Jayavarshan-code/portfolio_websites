@@ -3543,20 +3543,498 @@ export const projects: Project[] = [
   {
     slug: "abvie",
     workType: "research",
-    title: "ABVIE — Automated Business Valuation & Intelligence Engine",
+    title: "ABVIE: A Deterministic Architecture for Reliable AI-Driven Financial Analysis",
     category: "Research",
-    tagline: "Deterministic valuation computation, AI interpretation",
+    tagline: "Automated Business Valuation & Intelligence Engine — deterministic computation, AI interpretation",
     shortDescription:
-      "Ongoing research into deterministic financial computation and AI interpretation — keeping business valuation math inside validated, testable engines and using language models only to explain and narrate results, never to calculate them.",
+      "Research into deterministic financial computation and AI interpretation — keeping business valuation math inside validated, testable engines and using language models only to explain and narrate results, never to calculate them.",
     longDescription:
       "ABVIE explores the same separation principle behind Finance Operations Intelligence — deterministic computation, AI interpretation — as its own dedicated line of research, focused specifically on business valuation math rather than financial operations reporting.",
-    tags: ["Research", "Deterministic Computation", "AI Interpretation"],
+    tags: ["Working Paper", "Deterministic Computation", "AI Interpretation"],
     featured: false,
-    status: "concept",
-    statusLabel: "Research — full write-up in progress",
-    capabilities: [],
-    technologies: [],
+    status: "live",
+    statusLabel: "Published — SSRN working paper",
+    paperUrl: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6394041",
+    capabilities: [
+      {
+        title: "Math Firewall",
+        description: "An architectural constraint: every financial calculation runs in deterministic engines; the language model only interprets verified results.",
+      },
+      {
+        title: "Immutable Fact Store",
+        description: "Computed results, including intermediate DCF steps, are stored for time-series tracking, immutability and reproducible analysis.",
+      },
+      {
+        title: "Numeric Reconciliation",
+        description: "Every number in a generated narrative must match a value in the Fact Store before the report is released.",
+      },
+      {
+        title: "Deterministic Valuation Engine",
+        description: "Multi-stage DCF with dynamic WACC, mid-year discounting and scenario sensitivity, computed outside the model.",
+      },
+    ],
+    technologies: ["Python", "Pandas", "NumPy", "SQL Fact Store", "Hybrid intent router"],
+    caseStudy: {
+      heroSubtitle: "Language models should interpret financial results — not compute them.",
+      problem: {
+        heading: "LLMs produce numbers that look right and are mathematically wrong.",
+        body: [
+          "Large language models are increasingly used for financial analytics, reporting and decision support. They generate output from token likelihood rather than deterministic computation, so they produce numerical hallucinations: plausible values that are mathematically incorrect.",
+          "Tool-calling agents reduce arithmetic errors by delegating calculations to a calculator or a Python interpreter, but the paper argues they still do not guarantee traceability, auditability or deterministic verification of the financial result.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "In financial analysis small errors compound. A minor deviation in a discounted cash flow model — one discount factor applied to the wrong growth stage — produces a materially different enterprise value.",
+          "Institutional finance needs results that can be traced to the computation that produced them. The paper's position is that this is an architectural property, not something a better prompt or a better model can guarantee.",
+        ],
+      },
+      solution: {
+        heading: "Ten engines in two layers, separated by a Math Firewall.",
+        intro: "The paper defines a Query Router, a deterministic computation layer, an immutable Fact Store and a narrative layer with numeric reconciliation:",
+        items: [
+          "Query Router — hybrid intent classification (rule-based patterns plus semantic similarity) sends each query to the right deterministic engine",
+          "Engine 1, Data Ingestion — structured financial data is collected and validated",
+          "Engine 2, Accounting Validation — accounting identities are checked against GAAP and IFRS frameworks",
+          "Engines 3–4, Variance and Forecast — year-over-year and quarter-over-quarter deviations, run-rate and multi-period projections",
+          "Engine 5, Valuation — multi-stage DCF, dynamic WACC, mid-year discounting and scenario-based sensitivity",
+          "Engine 6, Causality Linker — identifies the operational drivers behind financial changes",
+          "Engine 7, Fact Store — an immutable SQL repository of computed results, the authoritative numerical truth",
+          "Engines 8–10, Narrative — context retrieval and an interpretive LLM write the explanation; numeric reconciliation checks every number against the Fact Store",
+        ],
+      },
+      architecture: {
+        heading: "Mathematical truth comes from deterministic computation. The model only interprets.",
+        intro:
+          "The Math Firewall is the paper's central constraint: no probabilistic arithmetic. Deterministic engines compute and store results; the language model receives only verified outputs and writes the narrative, which is reconciled against the Fact Store before release.",
+        flow: [
+          "Natural-Language Query",
+          "Query Router",
+          "Deterministic Engines",
+          "Immutable Fact Store",
+          "Interpretive LLM",
+          "Numeric Reconciliation",
+          "Verified Financial Report",
+        ],
+        highlightRange: [4, 4],
+        note: "The model sits after the Fact Store and before reconciliation: it can explain a number, but it cannot produce one that the Fact Store does not hold.",
+      },
+      capabilitiesHeading: "Architecture components",
+      capabilities: [
+        {
+          title: "Math Firewall",
+          description:
+            "A system design that prevents the language model from performing financial calculations directly. All arithmetic happens in deterministic engines; the model is restricted to narrative interpretation.",
+        },
+        {
+          title: "Hybrid Query Router",
+          description:
+            "Rule-based pattern matching combined with semantic similarity scoring and a lightweight intent classifier trained on financial task categories such as valuation, forecasting and variance analysis.",
+        },
+        {
+          title: "Accounting Validation",
+          description: "Verifies accounting identities and cross-references calculations with GAAP and IFRS before any result is used.",
+        },
+        {
+          title: "Deterministic Valuation Engine",
+          description:
+            "Implements discounted cash flow valuation with multi-stage growth, dynamic WACC estimation, mid-year discounting conventions and scenario-based sensitivity analysis; intermediate computations are stored for reconciliation.",
+        },
+        {
+          title: "Immutable Fact Store",
+          description: "A relational store of computed results supporting time-series tracking, immutability and reproducible financial analysis.",
+        },
+        {
+          title: "Numeric Reconciliation Layer",
+          description: "Ensures every numerical value that appears in a generated narrative corresponds to a deterministic computation stored in the Fact Store.",
+        },
+        {
+          title: "Causality Linker",
+          description: "Identifies the operational drivers responsible for a financial change, so the narrative can explain why a number moved.",
+        },
+      ],
+      aiApproach: {
+        heading: "Interpret, never compute.",
+        body: [
+          "The interpretive language model writes executive summaries and explanations, and it is given only results that the deterministic engines have already computed and stored. It cannot calculate a terminal value or alter an intermediate compounding step.",
+          "This goes further than tool calling: instead of trusting the model to call a calculator correctly, the architecture removes arithmetic from the model's role entirely, and reconciles its output against stored values afterwards.",
+        ],
+      },
+      evidenceModel: {
+        heading: "The paper's preliminary evaluation",
+        intro: "200 financial analysis scenarios derived from corporate financial statements; an error is a deviation of more than 1% from the deterministic calculation:",
+        steps: ["200 Scenarios", "GPT-4 Analysis Agent: 18 Numeric Errors (9%)", "ABVIE Pipeline: 0 Numeric Errors (0%)"],
+        note: "The paper describes this as a preliminary evaluation in a working draft, with extended validation ongoing. In its qualitative case — revenue growth falling from 10% to 4% over five years, 2% terminal growth, 8% WACC — the GPT-4 agent extracted the parameters correctly but misapplied discounting across growth stages, a valuation error of about 7%.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "Research architecture: from query to verified report",
+          intro: "The architecture as described in the paper — a research design and reference architecture, not a deployed enterprise service.",
+          sources: ["Natural-language query", "Structured financial data"],
+          stages: [
+            { label: "Query Router", tone: "deterministic", items: ["Rule-based patterns", "Semantic similarity", "Intent classifier"] },
+            { label: "Ingest & Validate", tone: "deterministic", items: ["Data ingestion", "GAAP / IFRS identity checks"] },
+            { label: "Compute", tone: "deterministic", items: ["Variance", "Forecast", "Valuation (multi-stage DCF)", "Causality linker"] },
+            { label: "Fact Store", tone: "deterministic", items: ["Immutable SQL repository", "Intermediate computations"] },
+            { label: "Interpret", tone: "ai", items: ["Context retrieval", "Interpretive LLM"] },
+            { label: "Reconcile", tone: "deterministic", items: ["Numbers checked against the Fact Store"] },
+          ],
+          boundaryLabel: "Math Firewall — no probabilistic arithmetic",
+          businessApplication: ["Verified financial report", "Executive summary", "Valuation narrative"],
+          boundaryNote: "The language model appears once, between two deterministic layers: after computation and storage, before numeric reconciliation.",
+        },
+        backend: {
+          heading: "Architecture layers",
+          intro: "The layers and engines as defined in the paper.",
+          layers: [
+            { name: "Routing", current: ["Hybrid intent classification", "Dispatch to deterministic engines"] },
+            {
+              name: "Deterministic Computation Layer",
+              current: ["Python, Pandas, NumPy", "Engines 1–6: ingestion, accounting validation, variance, forecast, valuation, causality"],
+            },
+            { name: "Fact Store", current: ["Engine 7: immutable relational store", "Time-series tracking", "Reproducible analysis"] },
+            {
+              name: "Narrative Interpretation Layer",
+              current: ["Engine 8: context retrieval", "Engine 9: interpretive LLM", "Engine 10: numeric reconciliation"],
+              extensible: ["Integration with real-time financial data", "Financial models beyond corporate valuation"],
+            },
+          ],
+          implementedLabel: "Described in the paper",
+          extensionLabel: "Stated as future work",
+        },
+        dataModel: {
+          heading: "Engines and data flow",
+          note: "the engines and stores as defined in the paper, not a database schema.",
+          chain: ["Query", "Intent", "Deterministic Engine", "Fact Store Record", "Narrative", "Reconciled Report"],
+          dimensions: ["Engine", "Period"],
+          entities: [
+            "Query Router",
+            "Data Ingestion",
+            "Accounting Validation",
+            "Variance Analysis",
+            "Forecast Engine",
+            "Valuation Engine",
+            "Causality Linker",
+            "Fact Store",
+            "Context Retrieval",
+            "Interpretive LLM",
+            "Numeric Reconciliation",
+          ],
+        },
+        dataToAi: {
+          heading: "Enterprise value under the Math Firewall",
+          steps: ["FCF Projections (Forecast Engine)", "WACC & Growth (Valuation Engine)", "Terminal Value", "Enterprise Value", "Fact Store", "LLM Narrative"],
+          highlightRange: [5, 5],
+          statement: "EV = Σ FCFₜ / (1 + WACC)ᵗ + TV / (1 + WACC)ⁿ, with TV = FCFₙ(1 + g) / (WACC − g)",
+        },
+        trustBoundary: {
+          heading: "What the language model can and cannot do",
+          flow: ["Query", "Deterministic Engines", "Fact Store", "LLM Narrative", "Numeric Reconciliation"],
+          canDo: [
+            "Write executive summaries and financial explanations",
+            "Reference values already stored in the Fact Store",
+            "Use retrieved domain context to explain a result",
+          ],
+          cannotDo: [
+            "Perform financial calculations",
+            "Calculate a terminal value or alter intermediate compounding steps",
+            "Release a number that does not match the Fact Store",
+            "Become the source of numerical truth",
+          ],
+        },
+      },
+      architectureStatus: {
+        heading: "What the paper establishes vs. its stated limitations",
+        current: [
+          "A deterministic financial AI architecture separating generative models from financial computation",
+          "The Math Firewall framework preventing the model from calculating directly",
+          "An audit-ready pipeline combining deterministic models with generative interpretation",
+          "A numeric reconciliation layer tying every narrative number to the Fact Store",
+          "A preliminary evaluation on 200 scenarios: 0 numeric errors against 18 (9%) for a GPT-4 analysis agent",
+        ],
+        extensible: [
+          "Deterministic engines must be implemented for each financial model",
+          "The architecture currently focuses on corporate valuation tasks",
+          "Integration with real-time financial data remains future work",
+          "Extended experimental validation and implementation experiments are ongoing (working draft)",
+        ],
+        currentLabel: "What the paper establishes",
+        extensibleLabel: "Limitations & ongoing work",
+      },
+      technologies: [
+        { category: "Computation", items: ["Python", "Pandas", "NumPy", "SQL-based Fact Store"] },
+        { category: "Valuation", items: ["Multi-stage DCF", "Dynamic WACC", "Mid-year discounting", "Scenario sensitivity"] },
+        { category: "Architecture", items: ["Math Firewall", "Hybrid intent router", "Numeric reconciliation", "Context retrieval"] },
+        {
+          category: "Keywords",
+          items: [
+            "Financial AI",
+            "Deterministic AI Systems",
+            "Generative AI Reliability",
+            "Explainable AI",
+            "Decision Intelligence",
+            "Natural Language Processing",
+          ],
+        },
+      ],
+      outcome: {
+        heading: "An architecture paper with a preliminary evaluation, not a finished product.",
+        body: [
+          "This case study documents the SSRN working paper “ABVIE: A Deterministic Architecture for Reliable AI-Driven Financial Analysis” by Jayavarshan Kuppusamy. It contributes an architecture — the Math Firewall, an immutable Fact Store and numeric reconciliation — and reports a preliminary comparison against a GPT-4 analysis agent.",
+          "The paper presents itself as a working draft: extended experimental validation is ongoing, the architecture currently focuses on corporate valuation, and every financial model needs its own deterministic engine. Everything shown here is drawn from the paper.",
+        ],
+      },
+      reflection: {
+        heading: "What this paper is really about",
+        body: [
+          "The common way to make a language model better at finance is to make the model better — fine-tune it, prompt it, give it a calculator. ABVIE argues for a different division of labour: take arithmetic away from the model entirely, and check its words against stored numbers before anyone reads them.",
+          "The same principle runs through this portfolio's later systems. Fin Table RAG measures it at scale on SEC filings, where code reads and computes every figure and a verifier re-checks each answer — 99.1% on a clean test against 12% for plain text RAG.",
+        ],
+      },
+    },
     order: 13,
+  },
+  {
+    slug: "gompertz-makeham-trade-credit-default",
+    workType: "research",
+    title: "A Discrete-Time Gompertz-Makeham Hazard Model for B2B Trade Credit Default",
+    category: "Research",
+    tagline: "Calibration Against Published Delinquency Benchmarks",
+    shortDescription:
+      "A closed-form probability-of-default model for B2B trade credit invoices: a Gompertz-Makeham hazard that accelerates with days past due, calibrated to Moody's, Dun & Bradstreet and FITCH benchmarks and requiring no proprietary training data.",
+    longDescription:
+      "The paper models the default hazard of a B2B invoice as h(t) = λ(e^(t/τ) − 1), where t is days past the net-30 term, extends it to a three-factor PD surface with a prior-default penalty and a macroeconomic stress multiplier, and calibrates it to published delinquency benchmarks. It serves as the analytical fallback beside an XGBoost classifier in Fiscalogix.",
+    tags: ["Working Paper", "Credit Risk", "Hazard Models", "Trade Credit"],
+    featured: false,
+    status: "live",
+    statusLabel: "Published — SSRN working paper, June 2026",
+    paperUrl: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6989658",
+    capabilities: [
+      {
+        title: "Gompertz-Makeham Hazard",
+        description: "h(t) = λ(e^(t/τ) − 1): zero hazard at the due date, doubling about every 10.4 days of delinquency.",
+      },
+      {
+        title: "Three-Factor PD Surface",
+        description: "PD = min[0.99, m · (PD₀ + h(t) + n·δ)] — delinquency, prior defaults and macroeconomic stress.",
+      },
+      {
+        title: "Benchmark Calibration",
+        description: "Parameters anchored to Moody's (2023), Dun & Bradstreet (2023) and FITCH (2023) figures by method of moments.",
+      },
+      {
+        title: "Reference Implementation",
+        description: "The deployed Python function, with its calibrated constants, is included in the paper's appendix.",
+      },
+    ],
+    technologies: ["Python", "Survival analysis", "Method of moments", "Basel II IRB"],
+    caseStudy: {
+      heroSubtitle: "An interpretable, closed-form probability of default for trade credit — anchored to public benchmarks, with no proprietary training data.",
+      problem: {
+        heading: "Trade credit is large, uncollateralised and hard to model.",
+        body: [
+          "Business-to-business trade credit is one of the largest and least transparent segments of corporate credit exposure: the paper cites over $4 trillion of accounts receivable on US corporate balance sheets (Federal Reserve Flow of Funds, 2023), mostly on open terms of net-30 to net-90 days, rarely collateralised and seldom rated.",
+          "The standard credit models do not fit this setting. Structural models need equity market data, reduced-form models need credit derivative prices, and statistical scorecards need large labelled default histories — while typical counterparties are private firms with no traded credit and little default data.",
+        ],
+      },
+      whyItMatters: {
+        heading: "Why this matters",
+        body: [
+          "Machine-learned default models work well when a firm has labelled history, but many firms — especially SMEs extending trade credit for the first time — do not. Without a principled fallback, they are left with arbitrary heuristics.",
+          "The paper proposes a fourth approach: a parametric hazard model whose parameters come from publicly verifiable benchmark studies, producing interpretable and auditable PD estimates compatible with Basel II internal-ratings frameworks.",
+        ],
+      },
+      solution: {
+        heading: "A hazard that accelerates with days past due, anchored to published benchmarks.",
+        intro: "The model and its calibration, as set out in the paper:",
+        items: [
+          "Delinquency age — t = max(0, d − 30), the days an invoice is outstanding beyond its net-30 term",
+          "Hazard — h(t) = λ(e^(t/τ) − 1), a Gompertz-Makeham variant whose constant term makes the hazard zero at the due date",
+          "Doubling period — with τ = 15 days the hazard doubles about every 10.4 days, in line with D&B commercial aging data",
+          "Calibration — λ and τ chosen by method of moments against Moody's (2023), Dun & Bradstreet (2023) and FITCH (2023) benchmark figures",
+          "Three-factor surface — PD(t, n, m) = min[0.99, m · (PD₀ + h(t) + n·δ)], adding prior defaults and macroeconomic stress",
+          "Survival function — S(t) = 1 − PD, giving the probability of eventual payment; S(90 days) ≈ 0.731",
+          "Deployment — the analytical fallback beside an XGBoost primary classifier in the Fiscalogix AR default engine",
+        ],
+      },
+      architecture: {
+        heading: "Model pipeline: from days outstanding to probability of default",
+        intro: "Every stage is a closed-form calculation with no stochastic components — identical inputs always give identical outputs.",
+        flow: [
+          "Credit Days Outstanding",
+          "Delinquency Age t",
+          "Hazard h(t)",
+          "+ Base PD & Prior Defaults",
+          "× Macro Stress Multiplier",
+          "Cap at 99%",
+          "Probability of Default",
+        ],
+        highlightRange: [7, 7],
+        note: "There is no AI stage: the model is deterministic by construction, which is what lets it serve as an auditable fallback.",
+      },
+      capabilitiesHeading: "Model components",
+      capabilities: [
+        {
+          title: "Gompertz-Makeham Hazard",
+          description:
+            "The canonical Gompertz-Makeham hazard A·e^(Bt) + C with A = λ, B = 1/τ and C = −λ. The Makeham constant makes an invoice exactly at its due date carry zero marginal hazard: risk activates only on delinquency.",
+        },
+        {
+          title: "Benchmark Calibration",
+          description:
+            "Parameters chosen to minimise squared log-errors against published benchmarks: PD₀ = 0.001 from FITCH's 0.08–0.12% current-terms range, λ = 0.005, and τ = 15 days from D&B's doubling observation, checked against Moody's 90-day figure.",
+        },
+        {
+          title: "Three-Factor PD Surface",
+          description:
+            "Adds a penalty of δ = 0.05 per prior default on the counterparty and a macroeconomic multiplier m (1.0 at baseline, above 1 in stress), capped at 0.99 to avoid degenerate values.",
+        },
+        {
+          title: "Historical Default Penalty",
+          description: "One prior default sets a PD floor of 5.1%, consistent with the Basel II retail IRB requirement that obligors with recent defaults receive at least 5% (BCBS 2006, para. 447).",
+        },
+        {
+          title: "Macroeconomic Sensitivity",
+          description: "At 60 days past due, PD moves from 18.83% in an expansion (m = 0.70) to 26.90% at baseline and 47.07% in a severe-stress scenario (m = 1.75).",
+        },
+        {
+          title: "Parameter Sensitivity",
+          description: "PD at 60 days past due is linear in λ, highly sensitive to τ (convex, elasticity about 1.8) and almost insensitive to PD₀ — so τ is the parameter to re-calibrate as new aging data appears.",
+        },
+        {
+          title: "Two-Tier Deployment",
+          description: "An XGBoost classifier trained on historical receivables is the primary path; the hazard model is the calibrated fallback when the trained model is unavailable.",
+        },
+      ],
+      aiApproach: {
+        heading: "Where this sits relative to AI — and its connection to ABVIE and Fiscalogix",
+        body: [
+          "The model itself is not machine learning: it is a closed-form expression with no learned parameters and no stochastic components. That is the point — it produces the same output for the same input and can be audited line by line.",
+          "Within Fiscalogix it satisfies the Math Firewall described in the ABVIE paper: the default probability is computed deterministically, outside any language model. Its PD feeds the credit-loss scenarios used by the CVaR supply-chain optimisation paper.",
+        ],
+      },
+      evidenceModel: {
+        heading: "Calibration against published benchmarks",
+        intro: "Model-implied PD at each calibration point, as reported in the paper:",
+        steps: ["Current (net-30): 0.10%", "30 DPD: 3.29% — benchmark 3.30%", "45 DPD: 9.64% — benchmark ~8–12%", "60 DPD: 26.90% — benchmark 26–28%"],
+        note: "The paper reports an RMSE of 0.6% against the Moody's curve at three calibration points, against 9.8% for a logistic and 5.2% for a Weibull specification. The calibration fits published benchmark figures; validation on invoice-level data — for example India's GST e-invoice data — is proposed as future work.",
+      },
+      technicalArchitecture: {
+        systemFlow: {
+          heading: "Research architecture: invoice inputs to PD",
+          intro: "The model as specified in the paper and its reference implementation.",
+          sources: ["Credit days outstanding", "Counterparty prior defaults", "Macroeconomic stress index"],
+          sourcesLabel: "Model inputs",
+          stages: [
+            { label: "Delinquency Age", tone: "deterministic", items: ["t = max(0, d − 30)"] },
+            { label: "Hazard", tone: "deterministic", items: ["h(t) = λ(e^(t/τ) − 1)", "λ = 0.005, τ = 15 days"] },
+            { label: "PD Surface", tone: "deterministic", items: ["PD₀ = 0.001", "+ n · δ (δ = 0.05)", "× m"] },
+            { label: "Cap", tone: "deterministic", items: ["min(0.99, ·)"] },
+          ],
+          businessApplication: ["Probability of default per invoice", "Probability of eventual payment", "Fallback when the trained model is unavailable"],
+          boundaryNote: "Every stage is a closed-form calculation — no stochastic components and no parameters learned from proprietary data.",
+        },
+        backend: {
+          heading: "Implementation",
+          intro: "The reference implementation in the paper's appendix — the code deployed in the Fiscalogix AR default engine.",
+          layers: [
+            { name: "Calibrated Constants", current: ["τ = 15 days (DELINQUENCY_HALF_LIFE_DAYS)", "λ = 0.005 (HAZARD_SCALE)", "PD₀ = 0.001 (BASE_PD)", "δ = 0.05 (HISTORICAL_DEFAULT_PENALTY)"] },
+            { name: "PD Function", current: ["compute_pd(credit_days, historical_defaults, macro_index)", "Python, closed form"] },
+            {
+              name: "Platform Integration",
+              current: ["XGBoost primary classifier", "Hazard model as analytical fallback"],
+              extensible: ["Industry-specific τ", "Endogenous macro linkage (PMI, credit spreads, GST collections)", "Exact integral form for Basel III RWA"],
+            },
+          ],
+          implementedLabel: "Described in the paper",
+          extensionLabel: "Proposed extension",
+        },
+        dataModel: {
+          heading: "Model notation",
+          note: "the symbols and parameters as defined in the paper, not a database schema.",
+          chain: ["Credit Days d", "Delinquency Age t", "Hazard h(t)", "PD(t, n, m)", "Survival S(t)"],
+          dimensions: ["Days past due", "Counterparty history"],
+          entities: [
+            "t — delinquency age",
+            "h(t) — hazard",
+            "PD(t) — cumulative PD",
+            "S(t) — survival",
+            "λ = 0.005 — scale",
+            "τ = 15 days — doubling parameter",
+            "PD₀ = 0.001 — base rate",
+            "n — prior defaults",
+            "δ = 0.05 — default penalty",
+            "m — macro multiplier",
+          ],
+        },
+        dataToAi: {
+          heading: "From days past due to probability of default",
+          steps: ["Credit Days", "t = max(0, d − 30)", "h(t) = λ(e^(t/τ) − 1)", "PD₀ + h(t) + n·δ", "× m, capped at 0.99"],
+          statement: "PD(t, n, m) = min[0.99, m · (PD₀ + h(t) + n·δ)]",
+        },
+        trustBoundary: {
+          heading: "What the model does and does not do",
+          flow: ["Invoice", "Delinquency Age", "Hazard", "PD Surface", "PD"],
+          canDo: [
+            "Give an interpretable, auditable PD with no proprietary training data",
+            "Return identical output for identical input",
+            "Reflect a counterparty's prior defaults (5.1% floor with one prior default)",
+            "Scale PD under macroeconomic stress through the multiplier m",
+            "Act as a calibrated fallback when the machine-learned model is unavailable",
+          ],
+          cannotDo: [
+            "Capture differences between industries — the hazard structure is homogeneous",
+            "Estimate the macro multiplier — m is an exogenous input",
+            "Give the exact cumulative PD at intermediate ages — the point-wise approximation is biased downward",
+            "Distinguish risk beyond about 90 days past due, where PD is capped at 99%",
+          ],
+        },
+      },
+      architectureStatus: {
+        heading: "What the paper establishes vs. its stated limitations",
+        current: [
+          "A two-parameter Gompertz-Makeham hazard model for B2B invoice default, with its survival function",
+          "A three-factor PD surface adding prior defaults and macroeconomic stress",
+          "Calibration to Moody's, Dun & Bradstreet and FITCH benchmarks, with a full calibration table",
+          "Sensitivity analysis and a comparison against logistic and Weibull specifications",
+          "A reference Python implementation, deployed as the fallback engine in Fiscalogix",
+        ],
+        extensible: [
+          "Homogeneous hazard across obligors — industry-specific τ proposed",
+          "Macroeconomic multiplier is exogenous — a regression-based macro linkage proposed",
+          "Point-wise approximation biased downward at intermediate ages — exact integral for Basel III RWA",
+          "Validation against India's GST e-invoice population data proposed",
+        ],
+        currentLabel: "What the paper establishes",
+        extensibleLabel: "Limitations & proposed extensions",
+      },
+      technologies: [
+        { category: "Methods", items: ["Survival analysis", "Gompertz-Makeham hazard", "Method-of-moments calibration", "Sensitivity analysis"] },
+        { category: "Benchmarks", items: ["Moody's Annual Default Study (2023)", "Dun & Bradstreet aging study (2023)", "FITCH sector report (2023)", "Basel II (BCBS 2006)"] },
+        { category: "Implementation", items: ["Python", "XGBoost (primary model in the platform)"] },
+        { category: "JEL Classification", items: ["G21", "G32", "C41", "C58"] },
+        {
+          category: "Keywords",
+          items: ["Trade Credit", "Probability of Default", "Hazard Model", "Gompertz-Makeham", "Accounts Receivable", "Delinquency", "Basel II", "B2B Credit Risk"],
+        },
+      ],
+      outcome: {
+        heading: "A published, closed-form PD model — calibrated to benchmarks, with validation on invoice data still ahead.",
+        body: [
+          "This case study documents the SSRN working paper “A Discrete-Time Gompertz-Makeham Hazard Model for B2B Trade Credit Default: Calibration Against Published Delinquency Benchmarks” by Jayavarshan Kuppusamy (Founder, Fiscalogix · Independent Researcher), June 2026. The paper includes the deployed reference implementation in its appendix.",
+          "Its contribution is a parsimonious, interpretable model anchored to public benchmarks. The paper is explicit about what remains: industry-specific calibration, an estimated macro linkage, and validation against population-level invoice data.",
+        ],
+      },
+      reflection: {
+        heading: "What this paper is really about",
+        body: [
+          "When a firm has no default history, the usual answer is a rule of thumb. This paper replaces the rule of thumb with a two-parameter model whose shape matches how delinquency actually behaves — risk that accelerates the longer an invoice is overdue — and whose numbers come from studies anyone can check.",
+          "Its value is not that it beats a well-trained classifier; it is meant to sit behind one. It is the deterministic, auditable answer the system falls back to when learned models are unavailable — the same discipline as the ABVIE Math Firewall, applied to credit risk.",
+        ],
+      },
+    },
+    order: 17,
   },
   {
     slug: "revm",
@@ -3604,6 +4082,7 @@ export const projects: Project[] = [
     featured: false,
     status: "live",
     statusLabel: "Published — SSRN working paper, June 2026",
+    paperUrl: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7080718",
     capabilities: [
       {
         title: "Enterprise Financial Index (EFI)",

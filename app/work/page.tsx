@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { WorkFilters } from "@/components/projects/work-filters";
-import { getAllProjects } from "@/lib/projects";
+import { getAllProjects, isPublishedResearch } from "@/lib/projects";
 import { WORK_FILTERS } from "@/lib/work-filters";
 import type { Project } from "@/types/project";
 
@@ -42,10 +42,10 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  // Research is listed only when it has a full write-up (a published paper);
-  // placeholder research entries without a case study stay hidden.
+  // Research is listed once it has a case study or a published paper;
+  // placeholder research entries stay hidden.
   const projects = getAllProjects().filter(
-    (project) => project.workType !== "research" || Boolean(project.caseStudy)
+    (project) => project.workType !== "research" || isPublishedResearch(project)
   );
 
   return (

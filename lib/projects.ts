@@ -13,9 +13,13 @@ export function getLatestProjects(): Project[] {
   return getAllProjects().filter((project) => project.latest);
 }
 
-/** Research entries with a full write-up (published papers); placeholders without a case study stay hidden. */
+/** A research entry is shown once it has a case study or a published paper; placeholders stay hidden. */
+export function isPublishedResearch(project: Project): boolean {
+  return project.workType === "research" && Boolean(project.caseStudy || project.paperUrl);
+}
+
 export function getPublishedResearch(): Project[] {
-  return getAllProjects().filter((project) => project.workType === "research" && project.caseStudy);
+  return getAllProjects().filter(isPublishedResearch);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
